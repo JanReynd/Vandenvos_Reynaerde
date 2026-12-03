@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Vos Leeft! – Van den vos Reynaerde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============ BASIS & KLEUREN ============ */
+:root{
+  --perkament:#f1e6cf;
+  --perkament-2:#e7d6b4;
+  --inkt:#2b1d12;
+  --inkt-2:#5a4632;
+  --vos:#e2601a;
+  --vos-2:#f08a3c;
+  --vos-diep:#b8460c;
+  --goud:#c9a25c;
+  --groen:#3f7d4e;
+  --rood:#b3362b;
+  --glas:rgba(255,250,240,.62);
+  --glas-rand:rgba(255,255,255,.75);
+  --schaduw:0 14px 34px rgba(70,40,15,.16);
+  --oranje-rand:5px 6px 0 rgba(226,96,26,.88);
+  --radius:18px;
+  --serif:"DM Serif Display", Georgia, "Times New Roman", serif;
+  --fell:"IM Fell English", Georgia, serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--sans);color:var(--inkt);font-size:16px;line-height:1.6;
+  background-color:var(--perkament);
+  background-image:
+    radial-gradient(ellipse at 15% 10%, rgba(255,255,255,.55), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(160,110,50,.18), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(120,80,30,.22) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment:fixed;
+}
+a{color:var(--vos-diep)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:.2em 0 .45em;letter-spacing:.2px}
+h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+h3{font-size:1.4rem}
+h4{margin:.2em 0 .4em;font-size:1.02rem}
+p{margin:.35em 0 .8em}
+.oranje{color:var(--vos)}
+.klein{font-size:.88rem;color:var(--inkt-2)}
+.fell{font-family:var(--fell)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--vos);outline-offset:2px}
+
+/* ============ LAYOUT ============ */
+#app{display:grid;grid-template-columns:292px 1fr;min-height:100vh}
+#side{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(43,29,18,.97),rgba(58,38,22,.97));
+  color:#f6ead6;padding:22px 18px 18px;display:flex;flex-direction:column;gap:14px;
+  border-right:4px solid var(--vos);
+}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.brand svg{width:54px;height:54px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1;display:block}
+.brand span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--goud)}
+.voortgang{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
+.voortgang .rij{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:6px;color:#e9d7bb}
+.balk{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.balk i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vos-diep),var(--vos-2));border-radius:99px;transition:width .6s ease}
+.sporen{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.sporen svg{width:16px;height:16px;opacity:.22;transition:opacity .4s,transform .4s}
+.sporen svg.aan{opacity:1;transform:scale(1.1)}
+#nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+#nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:#f1e2c8;text-decoration:none;font-size:.93rem;transition:background .2s}
+#nav a:hover{background:rgba(255,255,255,.08)}
+#nav a.actief{background:var(--vos);color:#fff;box-shadow:0 4px 14px rgba(226,96,26,.4)}
+#nav .nr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.1);flex:none}
+#nav a.klaar .nr{background:var(--groen);color:#fff}
+#nav a.actief .nr{background:#fff;color:var(--vos-diep)}
+#nav .stand{margin-left:auto;font-size:.7rem;opacity:.75}
+.zegel-voet{margin-top:auto;text-align:center;font-size:.7rem;color:#bfa985;opacity:.8}
+.zegel-voet button{background:none;border:0;cursor:default;color:inherit;font-size:1.3rem;opacity:.5}
+#menuKnop{display:none}
+main{padding:34px clamp(16px,4vw,56px) 80px;max-width:1180px;width:100%}
+.page{display:none;animation:in .45s ease}
+.page.actief{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============ KAARTEN ============ */
+.kaart{
+  background:var(--glas);border:1px solid var(--glas-rand);border-radius:var(--radius);
+  box-shadow:var(--oranje-rand),var(--schaduw);padding:22px 24px;margin:0 0 26px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);position:relative;
+}
+.kaart.zacht{box-shadow:var(--schaduw)}
+.kaart.donker{background:linear-gradient(145deg,#2b1d12,#3d2817);color:#f6ead6;border-color:rgba(255,255,255,.1)}
+.kaart.donker h2,.kaart.donker h3{color:#fff}
+.raster{display:grid;gap:18px}
+.r2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.r3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.r4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vos-diep);background:rgba(226,96,26,.12);padding:3px 10px;border-radius:99px;margin-bottom:6px}
+.kop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.kop .stap{font-family:var(--fell);font-style:italic;color:var(--vos-diep);font-size:1.15rem}
+.inleiding{font-size:1.08rem;max-width:760px}
+.mini{background:rgba(255,255,255,.55);border-radius:14px;padding:14px 16px;border:1px solid rgba(160,110,50,.2)}
+.mini h4{display:flex;gap:8px;align-items:center}
+.lijn{height:2px;background:linear-gradient(90deg,var(--vos),transparent);margin:16px 0;border:0}
+
+/* ============ HERO ============ */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-radius:24px;overflow:hidden;box-shadow:var(--schaduw);margin-bottom:28px;min-height:380px}
+.hero .links{padding:34px 34px 28px;background:rgba(255,250,240,.7);backdrop-filter:blur(6px)}
+.hero .rechts{background:radial-gradient(circle at 60% 40%,#7a5a2a,#3b2a14 70%);position:relative;display:grid;place-items:center;overflow:hidden}
+.hero .rechts svg.groot{width:78%;max-width:360px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+.hero .rechts .burcht{position:absolute;bottom:0;left:0;width:100%;opacity:.35}
+.hero h1{margin:0 0 6px}
+.hero .ondertitel{font-size:1.15rem;color:var(--inkt-2)}
+.oranjelijn{width:90px;height:5px;background:var(--vos);border-radius:3px;margin:12px 0 16px}
+
+/* ============ FORMULIEREN ============ */
+label.veld{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input[type=text],input[type=url],select,textarea{
+  width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(120,80,40,.28);
+  background:rgba(255,255,255,.82);transition:border .2s, box-shadow .2s;
+}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+textarea.groot{min-height:200px}
+textarea.kort{min-height:70px}
+input:focus,select:focus,textarea:focus{border-color:var(--vos);box-shadow:0 0 0 4px rgba(226,96,26,.15);outline:none}
+.teller{font-size:.8rem;text-align:right;margin-top:4px;color:var(--inkt-2)}
+.teller.ok{color:var(--groen);font-weight:600}
+.teller.te{color:var(--rood);font-weight:600}
+.vraag{border-left:5px solid var(--vos);padding:6px 0 6px 16px;margin:8px 0 14px}
+.vraag .vnr{font-weight:800;letter-spacing:.12em;font-size:.78rem;color:var(--vos-diep);text-transform:uppercase}
+.knop{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:var(--vos);color:#fff;box-shadow:0 6px 16px rgba(226,96,26,.35);transition:transform .15s, background .2s;text-decoration:none}
+.knop:hover{transform:translateY(-2px);background:var(--vos-diep)}
+.knop.licht{background:#fff;color:var(--vos-diep);border:1.5px solid var(--vos);box-shadow:none}
+.knop.donker{background:var(--inkt);box-shadow:none}
+.knop.klein{padding:7px 12px;font-size:.85rem}
+.knoppen{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.placeholder{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:2px dashed var(--vos);border-radius:12px;background:rgba(226,96,26,.07);color:var(--vos-diep);font-weight:600;font-size:.9rem}
+.keuzes{display:flex;gap:10px;flex-wrap:wrap}
+.keuzes label{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.7);border:1.5px solid rgba(120,80,40,.2);cursor:pointer;font-weight:500}
+.keuzes label:has(input:checked){border-color:var(--vos);background:rgba(226,96,26,.12)}
+.keuzes input{accent-color:var(--vos)}
+.schuif{display:flex;align-items:center;gap:10px}
+.schuif input{accent-color:var(--vos);flex:1}
+
+/* ============ BREAKING NEWS ============ */
+.nieuws{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center}
+.gsm{background:#141010;border-radius:38px;padding:14px;box-shadow:0 24px 50px rgba(0,0,0,.35);max-width:300px}
+.gsm .scherm{background:linear-gradient(#f6efe2,#efe2c9);border-radius:28px;padding:18px 14px;min-height:360px;position:relative}
+.gsm .badge{position:absolute;top:12px;right:12px;background:var(--rood);color:#fff;font-size:.65rem;font-weight:800;padding:5px 9px;border-radius:10px;letter-spacing:.08em;animation:pols 1.4s infinite}
+@keyframes pols{50%{box-shadow:0 0 0 8px rgba(179,54,43,.18)}}
+.gsm .bron{font-size:.7rem;font-weight:700;color:var(--inkt-2)}
+.gsm .titel{font-family:var(--serif);font-size:1.35rem;line-height:1.15;margin:12px 0 10px}
+.gsm .ticker{font-size:.8rem;border-top:1px solid rgba(0,0,0,.1);padding-top:8px;margin-top:8px}
+.gsm .ticker div{padding:4px 0;border-bottom:1px dashed rgba(0,0,0,.1)}
+.stelling{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15}
+.stelling em{color:var(--vos);font-style:normal}
+
+/* ============ TIJDLIJN ============ */
+.tijdlijn{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory}
+.tijd{flex:0 0 210px;scroll-snap-align:start;background:rgba(255,255,255,.7);border-radius:14px;padding:14px;border-top:5px solid var(--vos);box-shadow:0 6px 16px rgba(70,40,15,.1)}
+.tijd.modern{border-top-color:var(--inkt)}
+.tijd b{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--vos-diep);display:block}
+.tijd.modern b{color:var(--inkt)}
+
+/* ============ FLIPKAARTEN ============ */
+.flip{perspective:900px;height:190px;cursor:pointer}
+.flip .binnen{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.om .binnen{transform:rotateY(180deg)}
+.flip .voor,.flip .achter{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flip .voor{background:linear-gradient(160deg,#fffaf0,#efdfc0);border:1px solid rgba(160,110,50,.3);box-shadow:4px 5px 0 rgba(226,96,26,.8)}
+.flip .voor .emo{font-size:2.6rem}
+.flip .voor b{font-family:var(--serif);font-size:1.35rem;font-weight:400}
+.flip .achter{background:linear-gradient(160deg,#3a2716,#24170d);color:#f6ead6;transform:rotateY(180deg);font-size:.86rem;box-shadow:4px 5px 0 rgba(226,96,26,.8)}
+.flip .achter b{color:var(--vos-2)}
+
+/* ============ TABS ============ */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1.5px solid rgba(120,80,40,.25);background:rgba(255,255,255,.65);padding:9px 14px;border-radius:12px;cursor:pointer;font-weight:600;font-size:.9rem}
+.tabs button.actief{background:var(--inkt);color:#fff;border-color:var(--inkt)}
+.tabs button .jaar{font-weight:400;opacity:.7;font-size:.78rem;margin-left:4px}
+
+/* ============ MIDDELNEDERLANDSE TEKST ============ */
+.vers{font-family:var(--fell);font-size:1.12rem;line-height:1.75;background:linear-gradient(180deg,#fbf3e2,#f3e5c8);border-radius:14px;padding:16px 18px 16px 8px;border:1px solid rgba(160,110,50,.25);max-height:520px;overflow:auto;counter-reset:none}
+.vers .r{display:grid;grid-template-columns:52px 1fr;gap:6px}
+.vers .n{color:var(--vos-diep);font-family:var(--sans);font-size:.75rem;text-align:right;padding-top:5px;opacity:.75}
+.vers.modern{font-family:var(--serif);font-size:1.05rem}
+.g{border-bottom:2px dotted var(--vos);cursor:help;position:relative}
+.g:hover,.g.toon{background:rgba(226,96,26,.15);border-radius:3px}
+.g::after{content:attr(data-g);position:absolute;left:50%;bottom:130%;transform:translateX(-50%);background:var(--inkt);color:#fff;font-family:var(--sans);font-size:.78rem;line-height:1.3;padding:6px 9px;border-radius:8px;white-space:normal;width:max-content;max-width:240px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+.g:hover::after,.g.toon::after{opacity:1}
+.versie-kaart{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:start}
+.cover{aspect-ratio:3/4;border-radius:10px;display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--serif);color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.25);font-size:1.05rem;line-height:1.15}
+
+/* ============ SCENES ============ */
+.scenekeuze{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.scenekeuze button{border:0;cursor:pointer;text-align:left;border-radius:16px;padding:16px;background:rgba(255,255,255,.7);box-shadow:0 6px 16px rgba(70,40,15,.1);border:2px solid transparent;transition:transform .2s}
+.scenekeuze button:hover{transform:translateY(-3px)}
+.scenekeuze button.actief{border-color:var(--vos);background:#fff7ec;box-shadow:var(--oranje-rand)}
+.scenekeuze .emo{font-size:2rem;display:block}
+.scenekeuze b{font-family:var(--serif);font-weight:400;font-size:1.2rem;display:block;line-height:1.15}
+.vergelijk{width:100%;border-collapse:separate;border-spacing:6px}
+.vergelijk th{font-size:.82rem;text-align:left;color:var(--inkt-2);font-weight:700;vertical-align:bottom}
+.vergelijk td:first-child{font-weight:700;font-size:.88rem;width:130px;vertical-align:top;padding-top:10px}
+.vergelijk textarea{min-height:76px;font-size:.9rem}
+.tip{display:flex;gap:10px;background:rgba(63,125,78,.1);border:1px solid rgba(63,125,78,.3);border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0}
+.tip.vos{background:rgba(226,96,26,.08);border-color:rgba(226,96,26,.35)}
+
+/* ============ OEFENINGEN ============ */
+.oef{margin-bottom:28px}
+.oef .oefkop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.score-zegel{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0703a,#a8350f);color:#fff;font-weight:800;font-size:.9rem;box-shadow:0 0 0 4px rgba(168,53,15,.25),inset 0 -4px 6px rgba(0,0,0,.25);text-align:center;line-height:1.05}
+.score-zegel.leeg{background:radial-gradient(circle at 35% 35%,#d8c7a8,#a8946f);font-size:.7rem}
+.items{display:grid;gap:10px;margin:14px 0}
+.item{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;background:rgba(255,255,255,.6);padding:10px 12px;border-radius:12px;border:2px solid transparent}
+.item.goed{border-color:var(--groen);background:rgba(63,125,78,.09)}
+.item.fout{border-color:var(--rood);background:rgba(179,54,43,.07)}
+.item .feedback{grid-column:1/-1;font-size:.84rem;color:var(--inkt-2)}
+.gaptekst{line-height:2.4;font-size:1.02rem;background:rgba(255,255,255,.6);padding:16px 18px;border-radius:14px}
+.gaptekst input{width:auto;min-width:120px;max-width:170px;display:inline-block;padding:4px 9px;border-radius:8px;margin:0 3px}
+.gaptekst input.goed{border-color:var(--groen);background:rgba(63,125,78,.12)}
+.gaptekst input.fout{border-color:var(--rood);background:rgba(179,54,43,.1)}
+.woordbank{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.woordbank span{background:var(--inkt);color:#fff;border-radius:99px;padding:4px 11px;font-size:.84rem}
+.mcvraag{background:rgba(255,255,255,.6);border-radius:14px;padding:14px 16px;margin-bottom:12px;border:2px solid transparent}
+.mcvraag.goed{border-color:var(--groen)}
+.mcvraag.fout{border-color:var(--rood)}
+.mcvraag p.q{font-weight:600;margin-top:0}
+.mcvraag label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:10px;cursor:pointer}
+.mcvraag label:hover{background:rgba(226,96,26,.07)}
+.mcvraag input{accent-color:var(--vos);margin-top:5px}
+.mcvraag .uitleg{display:none;font-size:.88rem;margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(43,29,18,.06)}
+.mcvraag.goed .uitleg,.mcvraag.fout .uitleg{display:block}
+.volgorde{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.volgorde li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);padding:10px 12px;border-radius:12px;border:2px solid transparent}
+.volgorde li.goed{border-color:var(--groen)}
+.volgorde li.fout{border-color:var(--rood)}
+.volgorde .pos{width:28px;height:28px;border-radius:50%;background:var(--inkt);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem;flex:none}
+.volgorde .pijlen{margin-left:auto;display:flex;gap:4px}
+.volgorde .pijlen button{border:0;background:rgba(43,29,18,.08);border-radius:8px;width:34px;height:30px;cursor:pointer;font-size:1rem}
+.oefnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;z-index:5;padding:8px 0;background:linear-gradient(var(--perkament) 70%,transparent)}
+.oefnav a{text-decoration:none;font-size:.85rem;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.75);color:var(--inkt);border:1.5px solid rgba(120,80,40,.2)}
+.oefnav a.gedaan{background:var(--groen);color:#fff;border-color:var(--groen)}
+
+/* ============ PROMPT ============ */
+.recept{counter-reset:ing}
+.ingredient{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px dashed rgba(120,80,40,.25)}
+.ingredient::before{counter-increment:ing;content:counter(ing);width:40px;height:40px;border-radius:50%;background:var(--vos);color:#fff;font-weight:800;display:grid;place-items:center;font-size:1.05rem;box-shadow:0 4px 10px rgba(226,96,26,.35)}
+.promptvak{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;background:#1e1510;color:#f6ead6;border-radius:14px;padding:16px;white-space:pre-wrap;min-height:90px}
+.check{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px;font-size:.9rem}
+.check li::before{content:"○ ";color:var(--inkt-2)}
+.check li.ok::before{content:"✔ ";color:var(--groen);font-weight:800}
+.beeldvak{border:2px dashed rgba(120,80,40,.35);border-radius:16px;min-height:200px;display:grid;place-items:center;background:rgba(255,255,255,.5);overflow:hidden;text-align:center;padding:10px}
+.beeldvak img{max-width:100%;max-height:420px;border-radius:10px}
+.sterren select{width:auto;padding:5px 8px}
+.fbraster{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;font-size:.92rem}
+.vergelijkprompt{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vergelijkprompt .zwak{border-left:5px solid var(--rood)}
+.vergelijkprompt .sterk{border-left:5px solid var(--groen)}
+
+/* ============ ATELIER ============ */
+.optie{cursor:pointer;transition:transform .2s;border:2px solid transparent}
+.optie:hover{transform:translateY(-3px)}
+.optie.gekozen{border-color:var(--vos);background:#fff6ea}
+.optie .emo{font-size:1.9rem}
+.optie h4{font-family:var(--serif);font-weight:400;font-size:1.2rem}
+.optie p{font-size:.88rem;margin:.2em 0}
+.aida{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.aida .letter{font-family:var(--serif);font-size:3rem;color:var(--vos);line-height:1}
+table.rubric{width:100%;border-collapse:collapse;font-size:.84rem;background:rgba(255,255,255,.6);border-radius:12px;overflow:hidden}
+table.rubric th,table.rubric td{border:1px solid rgba(120,80,40,.2);padding:8px;vertical-align:top;text-align:left}
+table.rubric th{background:var(--inkt);color:#fff;font-weight:600}
+table.rubric td:first-child{font-weight:700;background:rgba(226,96,26,.08)}
+
+/* ============ LINKS ============ */
+.linkkaart{display:flex;flex-direction:column;gap:6px}
+.linkkaart .bron{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--inkt-2)}
+.linkkaart h4{font-family:var(--serif);font-weight:400;font-size:1.25rem}
+.linkkaart .knop{align-self:flex-start}
+
+/* ============ RAPPORT ============ */
+table.scores{width:100%;border-collapse:collapse}
+table.scores td,table.scores th{padding:9px 10px;border-bottom:1px solid rgba(120,80,40,.2);text-align:left}
+table.scores th{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--inkt-2)}
+table.scores tr.tot td{font-weight:800;border-top:2px solid var(--inkt)}
+.navknoppen{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.lpdtabel{width:100%;border-collapse:collapse;font-size:.88rem}
+.lpdtabel th,.lpdtabel td{border:1px solid rgba(120,80,40,.25);padding:8px;text-align:left;vertical-align:top}
+.lpdtabel th{background:var(--inkt);color:#fff}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--inkt);color:#fff;padding:12px 20px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .35s;z-index:99;font-weight:600}
+.toast.toon{transform:translateX(-50%) translateY(0)}
+#report{display:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  #app{grid-template-columns:1fr}
+  #side{position:fixed;inset:0 auto 0 0;width:290px;z-index:50;transform:translateX(-105%);transition:transform .3s}
+  #side.open{transform:none;box-shadow:20px 0 40px rgba(0,0,0,.35)}
+  #menuKnop{display:flex;position:fixed;top:12px;left:12px;z-index:60;background:var(--inkt);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700;gap:8px;align-items:center;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+  main{padding-top:70px}
+  .hero{grid-template-columns:1fr}
+  .hero .rechts{min-height:240px}
+  .nieuws{grid-template-columns:1fr}
+  .gsm{margin:0 auto}
+  .versie-kaart{grid-template-columns:1fr}
+  .cover{max-width:150px}
+  .item{grid-template-columns:1fr}
+  .vergelijkprompt{grid-template-columns:1fr}
+  .vergelijk,.vergelijk tbody,.vergelijk tr,.vergelijk td{display:block;width:100%}
+  .vergelijk thead{display:none}
+  .vergelijk td:first-child{width:100%}
+}
+
+/* ============ PRINT / PDF ============ */
+@media print{
+  @page{size:A4;margin:16mm 14mm}
+  body{background:#fff !important;font-size:11pt}
+  #app,#menuKnop,.toast{display:none !important}
+  #report{display:block !important;color:#000}
+  #report h1{font-size:22pt;margin:0}
+  #report h2{font-size:15pt;border-bottom:2px solid #e2601a;padding-bottom:3px;margin-top:18px;page-break-after:avoid}
+  #report .qa{margin:6px 0 10px;page-break-inside:avoid}
+  #report .q{font-weight:700;font-size:10pt}
+  #report .a{white-space:pre-wrap;border-left:3px solid #e2601a;padding:2px 0 2px 8px;font-size:10.5pt}
+  #report .a.leeg{color:#999;font-style:italic}
+  #report table{width:100%;border-collapse:collapse;font-size:10pt}
+  #report td,#report th{border:1px solid #bbb;padding:4px 6px;text-align:left}
+  #report img{max-width:70%;max-height:260px}
+}
+</style>
+</head>
+<body>
+
+<button id="menuKnop" aria-label="Menu openen">☰ Menu</button>
+
+<div id="app">
+  <!-- ============ ZIJBALK ============ -->
+  <aside id="side">
+    <div class="brand" id="brand" title="De Vos Leeft!">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#vosLogo"/></svg>
+      <div><b>De Vos Leeft!</b><span>Van den vos Reynaerde</span></div>
+    </div>
+    <div class="voortgang">
+      <div class="rij"><span>Jouw vossenspoor</span><span id="pct">0%</span></div>
+      <div class="balk"><i id="balk"></i></div>
+      <div class="sporen" id="sporen"></div>
+    </div>
+    <ul id="nav"></ul>
+    <div class="zegel-voet"><button id="zegel" aria-label="Zegel">⚜</button><br>Mariagaarde · Nederlands · 3de graad</div>
+  </aside>
+
+  <!-- ============ INHOUD ============ -->
+  <main id="main">
+
+    <!-- 1 POORT -->
+    <section class="page" id="p-start" data-titel="De poort">
+      <div class="hero">
+        <div class="links">
+          <span class="label">Middeleeuwse literatuur · 3de graad</span>
+          <h1>De Vos<br>Leeft!</h1>
+          <div class="oranjelijn"></div>
+          <p class="ondertitel">Een tocht door <i>Van den vos Reynaerde</i>: van perkament en handschrift tot strip, hertaling en AI-prompt.</p>
+          <p>Reynaert is geen stoffig verhaal. Zijn streken en manipulaties leven vandaag nog. Ontdek hoe het verhaal ontstond, lees verschillende versies, oefen, vergelijk en maak er zelf iets nieuws van.</p>
+          <div class="raster r2" style="margin-top:12px">
+            <div><label class="veld" for="naam">Je naam</label><input type="text" id="naam" data-save data-label="Naam" placeholder="Voornaam en naam"></div>
+            <div><label class="veld" for="klas">Je klas</label><input type="text" id="klas" data-save data-label="Klas" placeholder="bv. 6SPB"></div>
+          </div>
+          <p class="klein" style="margin-top:10px">💾 Je antwoorden worden automatisch bewaard in deze browser. Op het einde exporteer je alles als pdf.</p>
+        </div>
+        <div class="rechts">
+          <svg class="burcht" viewBox="0 0 600 160" preserveAspectRatio="none"><path d="M0 160V110h40V80h20v30h30V60h14V40h12v20h14v50h40V90h24v20h40V70h16V50h10v20h16v40h44V85h22v25h60V60h18V35h14v25h18v50h40V95h26v15h70v50Z" fill="#1a1109"/></svg>
+          <svg class="groot" viewBox="0 0 200 200"><use href="#vosLogo"/></svg>
+        </div>
+      </div>
+
+      <div class="raster r2">
+        <div class="kaart">
+          <span class="label">Wat leer je?</span>
+          <h3>Na deze tocht…</h3>
+          <ul>
+            <li>kan je <b>Van den vos Reynaerde</b> situeren in zijn tijd: standen, voordracht, handschriften;</li>
+            <li>herken en benoem je <b>kenmerken van het dierenepos</b> en van middeleeuwse literatuur;</li>
+            <li>begrijp je met hulp een <b>Middelnederlands</b> fragment en vergelijk je het met latere versies;</li>
+            <li>leg je uit hoe <b>taal, stijl en inhoud</b> veranderen naargelang publiek en tijd;</li>
+            <li>verwerk je het verhaal <b>creatief</b> en verbind je het met vandaag;</li>
+            <li>zet je <b>AI</b> doelgericht en kritisch in en geef je bruikbare <b>feedback</b>;</li>
+            <li>denk je na over <b>macht, waarheid en moraal</b> – toen en nu.</li>
+          </ul>
+        </div>
+        <div class="kaart">
+          <span class="label">Jouw route</span>
+          <h3>Twaalf kamers van het hof</h3>
+          <div id="routeLijst" class="raster" style="gap:6px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 DE VOS LEEFT -->
+    <section class="page" id="p-vosleeft" data-titel="De vos leeft!">
+      <div class="kop"><h2>Val met de deur in huis</h2><span class="stap">Attention</span></div>
+      <div class="kaart nieuws">
+        <div class="gsm"><div class="scherm">
+          <span class="badge">🔔 NIEUW BERICHT</span>
+          <div class="bron">HOFNIEUWS · 13de eeuw</div>
+          <div class="titel">Veroordeelde vos ontsnapt aan de galg dankzij verhaal over verborgen schat</div>
+          <div class="ticker">
+            <div>🦁 Koning Nobel: “Reynaert mag als pelgrim naar Rome.”</div>
+            <div>🐻 Beer en wolf in boeien geslagen</div>
+            <div>🐓 Haan eist gerechtigheid voor vermoorde dochter</div>
+            <div>🐏 Ram brengt verdachte tas naar het hof…</div>
+          </div>
+        </div></div>
+        <div>
+          <span class="label">Stelling</span>
+          <p class="stelling">“Wie <em>slim genoeg liegt</em>, verdient het om te winnen.”</p>
+          <div class="keuzes" style="margin:14px 0">
+            <label><input type="radio" name="stelling" value="Eens" data-save data-label="Stelling: wie slim genoeg liegt, verdient te winnen"> 👍 Eens</label>
+            <label><input type="radio" name="stelling" value="Oneens" data-save data-label="Stelling: wie slim genoeg liegt, verdient te winnen"> 👎 Oneens</label>
+            <label><input type="radio" name="stelling" value="Twijfel" data-save data-label="Stelling: wie slim genoeg liegt, verdient te winnen"> 🤔 Twijfel</label>
+          </div>
+          <label class="veld" for="stellingWaarom">Waarom? Denk aan een voorbeeld uit de actualiteit (politiek, sociale media, fake news…).</label>
+          <textarea id="stellingWaarom" class="kort" data-save data-label="Motivatie bij de stelling"></textarea>
+        </div>
+      </div>
+
+      <div class="kop"><h2>Waarom dit verhaal?</h2><span class="stap">Relevantie voor jou</span></div>
+      <div class="raster r3">
+        <div class="kaart zacht"><div class="emo" style="font-size:2rem">🧭</div><h3>Kritisch en historisch bewustzijn</h3><p>Je vergelijkt een middeleeuws verhaal met situaties van vandaag (macht, fake news, manipulatie) en ontdekt dat verhalen tijdloos kunnen zijn.</p></div>
+        <div class="kaart zacht"><div class="emo" style="font-size:2rem">📖</div><h3>Taalvaardigheid en tekstbegrip</h3><p>Je leest op verschillende niveaus: van een handschrift en een literaire tekst tot een strip en een vereenvoudigde hertaling.</p></div>
+        <div class="kaart zacht"><div class="emo" style="font-size:2rem">🤖</div><h3>Digitale geletterdheid en AI</h3><p>Je gebruikt AI-tools functioneel en kritisch: om taal te begrijpen, ideeën te genereren en creatief te presenteren.</p></div>
+      </div>
+      <div class="kaart donker" style="text-align:center">
+        <span class="label" style="background:rgba(255,255,255,.12);color:var(--vos-2)">De grote vraag</span>
+        <p class="stelling" style="color:#fff">Wat zegt dit verhaal over onze maatschappij – <em>vroeger én nu</em>?</p>
+        <p class="klein" style="color:#d9c6a6">Hou die vraag in je achterhoofd. Op het einde van de tocht kom je erop terug.</p>
+      </div>
+    </section>
+
+    <!-- 3 CONTEXT -->
+    <section class="page" id="p-context" data-titel="Het hof in context">
+      <div class="kop"><h2>Het hof in context</h2><span class="stap">Interest · Koppel de middeleeuwen aan het nu</span></div>
+      <p class="inleiding">Voor je de vos ontmoet, moet je zijn wereld kennen. Wie luisterde naar het verhaal, waarom stond het op rijm en hoe is het tot bij ons geraakt?</p>
+
+      <div class="kaart">
+        <span class="label">Tijdlijn</span><h3>Een vos van 800 jaar oud</h3>
+        <div class="tijdlijn" id="tijdlijn"></div>
+        <p class="klein">Scroll horizontaal ➜. Oranje = middeleeuwen, zwart = latere versies.</p>
+      </div>
+
+      <div class="raster r2">
+        <div class="kaart">
+          <span class="label">Samenleving</span><h3>Drie standen, één vos</h3>
+          <p>De middeleeuwse samenleving werd voorgesteld als een vaste ordening van drie standen. In de Reynaert krijgt elke stand ervan langs.</p>
+          <div class="raster" style="gap:10px">
+            <div class="mini"><h4>✝️ Wie bidt: de geestelijkheid</h4><p class="klein">Een pastoor met een zoon (Martinet), een vos die doet alsof hij kluizenaar is en een “biecht” vol leugens.</p></div>
+            <div class="mini"><h4>⚔️ Wie vecht: de adel</h4><p class="klein">Het hof van koning Nobel lijkt hoofs en rechtvaardig, maar de koning laat zich verblinden door hebzucht (de schat).</p></div>
+            <div class="mini"><h4>🌾 Wie werkt: boeren en burgers</h4><p class="klein">De dorpelingen van Lamfroyt slaan de beer halfdood: de “dorpers” worden als ruw en lomp afgeschilderd.</p></div>
+          </div>
+        </div>
+        <div class="kaart">
+          <span class="label">Literatuur</span><h3>Luisteren, niet lezen</h3>
+          <p>De meeste mensen konden niet lezen. Verhalen werden <b>voorgedragen</b> door vertellers aan het hof of op een feest. Daarom:</p>
+          <ul>
+            <li><b>rijm en ritme</b> helpen om de tekst te onthouden en geven vaart aan de voordracht;</li>
+            <li>de verteller <b>spreekt zijn publiek aan</b> (“Nu hoert hoe ic hier beghinne!”);</li>
+            <li>een <b>proloog</b> stelt de auteur voor en zegt voor wie het verhaal bedoeld is;</li>
+            <li>verhalen moeten <b>lering én vermaak</b> bieden.</li>
+          </ul>
+          <p>Willem schreef in het <b>Dietsch</b>: de volkstaal, niet het Latijn van de geleerden of het Frans van zijn voorbeeld.</p>
+        </div>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Handschriften</span><h3>Van perkament tot pixel</h3>
+        <div class="raster r2">
+          <div>
+            <p>Er bestaat geen “origineel” van Willem. Het verhaal is overgeleverd in <b>handschriften</b> die met de hand gekopieerd werden. Elke kopiist maakte kleine (of grote) veranderingen. De twee volledige handschriften zijn:</p>
+            <ul>
+              <li>het <b>Dyckse handschrift</b> (ca. 1340), nu in Münster;</li>
+              <li>het <b>Comburgse handschrift</b> (ca. 1380–1425, wellicht uit Gent), nu in Stuttgart. Op dat handschrift zijn de meeste moderne edities gebaseerd.</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h4>🔍 Kijkopdracht</h4>
+            <p class="klein">Blader online door het Comburgse handschrift. Let op de kolommen, de rode en grote beginletters, de afkortingen en het schrift.</p>
+            <div data-link="handschrift" data-tekst="Open het Comburgse handschrift"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Genre</span><h3>Kenmerken van het dierenepos</h3>
+        <div class="raster r4">
+          <div class="mini"><h4>🦊 Antropomorfisme</h4><p class="klein">Dieren praten en handelen als mensen, maar behouden hun dierlijke trekjes (de beer is gulzig, de kat jaagt op muizen).</p></div>
+          <div class="mini"><h4>🎭 Satire</h4><p class="klein">Het verhaal houdt de samenleving een spiegel voor en spot met hebzucht, schijnheiligheid en machtsmisbruik.</p></div>
+          <div class="mini"><h4>🛡️ Parodie</h4><p class="klein">Het hof, de boden en de hoofse taal parodiëren de ridderroman: hoofse idealen worden belachelijk gemaakt.</p></div>
+          <div class="mini"><h4>😈 Antiheld</h4><p class="klein">De hoofdfiguur is een leugenaar, dief en moordenaar… en wint. Toch voel je soms sympathie.</p></div>
+          <div class="mini"><h4>🔗 Episodes</h4><p class="klein">Het verhaal bestaat uit opeenvolgende avonturen: klachten, boden, veroordeling, list, ontsnapping.</p></div>
+          <div class="mini"><h4>🎶 Gepaard rijm</h4><p class="klein">Twee opeenvolgende verzen rijmen telkens op elkaar (aa bb cc).</p></div>
+          <div class="mini"><h4>🗣️ Verteller</h4><p class="klein">De verteller richt zich tot het publiek, becommentarieert en stelt vragen (“Wat raeddi Brunen te doene?”).</p></div>
+          <div class="mini"><h4>😏 Ironie</h4><p class="klein">Personages zeggen het tegenovergestelde van wat ze bedoelen. Reynaert spreekt zoet en denkt bitter.</p></div>
+        </div>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Personages</span><h3>Wie is wie aan het hof?</h3>
+        <p class="klein">Klik op een kaart om ze om te draaien.</p>
+        <div class="raster r4" id="personages"></div>
+      </div>
+
+      <div class="kaart oef" id="oef-context"></div>
+    </section>
+
+    <!-- 4 WEBQUEST -->
+    <section class="page" id="p-webquest" data-titel="Vossenjacht online">
+      <div class="kop"><h2>Vossenjacht online</h2><span class="stap">Zoek de kenmerken op het web</span></div>
+      <p class="inleiding">Ga op zoek op betrouwbare websites. Open elke link, zoek het antwoord en noteer het <b>in je eigen woorden</b>. Vermeld wat je opviel. Beantwoord minstens zes opdrachten.</p>
+      <div class="raster r2" id="webquest"></div>
+      <div class="kaart zacht">
+        <span class="label">Extra bronnen</span>
+        <h3>Wil je nog verder snuffelen?</h3>
+        <ul id="extraLinks"></ul>
+      </div>
+    </section>
+
+    <!-- 5 BIBLIOTHEEK -->
+    <section class="page" id="p-bieb" data-titel="Bibliotheek">
+      <div class="kop"><h2>De bibliotheek van de vos</h2><span class="stap">Stap 1 · Eerste kennismaking</span></div>
+      <p class="inleiding">Lees en bekijk de verschillende versies. Begin bij de Middelnederlandse tekst: beweeg over (of tik op) een <span class="g" data-g="zo werkt het!">onderlijnd woord</span> voor de betekenis.</p>
+      <div class="tabs" id="biebTabs"></div>
+      <div id="biebInhoud"></div>
+
+      <div class="kaart">
+        <span class="label">Opdracht stap 1</span>
+        <div class="vraag"><div class="vnr">Vraag 1</div>
+          <p>Beantwoord deze vragen in een korte tekst met een duidelijke structuur (inleiding, kern, slot). Beperk je tot <b>200–300 woorden</b>.</p>
+          <ul>
+            <li>Welke versies zijn makkelijk toegankelijk voor jou? Welke niet?</li>
+            <li>Hoe wordt Reynaert voorgesteld in de verschillende versies?</li>
+            <li>Wat vind je van de stijl of toon in de verschillende versies?</li>
+            <li>Welke versie spreekt jou het meest aan? Waarom?</li>
+          </ul>
+        </div>
+        <textarea id="vraag1" class="groot" data-save data-label="Vraag 1 – Eerste kennismaking met de versies" data-min="200" data-max="300"></textarea>
+      </div>
+    </section>
+
+    <!-- 6 SCENES -->
+    <section class="page" id="p-scenes" data-titel="Scènevergelijker">
+      <div class="kop"><h2>De scènevergelijker</h2><span class="stap">Stap 2 · Analyse en vergelijking</span></div>
+      <p class="inleiding">Kies één scène die in de verschillende versies voorkomt. Lees ze in het Middelnederlands (met woordverklaring), in de 19de-eeuwse berijming van Willems en in de navertelling. Zoek dezelfde scène op in je andere versies en vergelijk <b>drie</b> versies.</p>
+      <div class="scenekeuze" id="sceneKeuze"></div>
+      <div id="sceneInhoud"></div>
+
+      <div class="kaart">
+        <span class="label">Vergelijkingsraster</span>
+        <h3>Drie versies naast elkaar</h3>
+        <table class="vergelijk">
+          <thead><tr><th></th><th><select id="v_versie1" data-save data-label="Raster – versie 1"></select></th><th><select id="v_versie2" data-save data-label="Raster – versie 2"></select></th><th><select id="v_versie3" data-save data-label="Raster – versie 3"></select></th></tr></thead>
+          <tbody id="rasterBody"></tbody>
+        </table>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Samenvatten</span>
+        <div class="vraag"><div class="vnr">Samenvatting</div>
+          <p>Vat jouw gekozen scène samen in <b>80–100 woorden</b>, als doorlopende tekst en volledig in je eigen woorden. Wie doet wat, waarom en met welk gevolg?</p>
+        </div>
+        <textarea id="samenvatting" data-save data-label="Samenvatting van de gekozen scène" data-min="80" data-max="100"></textarea>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Opdracht stap 2</span>
+        <div class="vraag"><div class="vnr">Vraag 2</div>
+          <p>Vergelijk je gekozen scène in drie versies. Schrijf een korte tekst met een duidelijke structuur, <b>150–200 woorden</b>.</p>
+          <ul><li>Wat blijft hetzelfde in de drie versies?</li><li>Wat is anders qua taal, stijl of inhoud?</li><li>Wat zegt dit over het publiek of de tijd waarin de versie gemaakt is?</li></ul>
+        </div>
+        <textarea id="vraag2" class="groot" data-save data-label="Vraag 2 – Vergelijking van de scène in drie versies" data-min="150" data-max="200"></textarea>
+      </div>
+
+    </section>
+
+    <!-- 7 OEFENZAAL -->
+    <section class="page" id="p-oefen" data-titel="Oefenzaal">
+      <div class="kop"><h2>De oefenzaal</h2><span class="stap">Woordenschat · kenmerken · leesbegrip</span></div>
+      <p class="inleiding">Zeven oefeningen. Klik op <b>Nakijken</b> om je score te zien. Je mag opnieuw proberen. De laatste score komt in je scorelijst.</p>
+      <div class="oefnav" id="oefNav"></div>
+      <div id="oefeningen"></div>
+    </section>
+
+    <!-- 8 PROMPTWEDSTRIJD -->
+    <section class="page" id="p-prompt" data-titel="Promptwedstrijd">
+      <div class="kop"><h2>De grote promptwedstrijd</h2><span class="stap">Beschrijf · genereer · beoordeel</span></div>
+      <div class="kaart donker">
+        <div class="raster r2" style="align-items:center">
+          <div>
+            <span class="label" style="background:rgba(255,255,255,.12);color:var(--vos-2)">Wedstrijd</span>
+            <h3>Wie tovert de beste Reynaert-scène op het scherm?</h3>
+            <p>Je beschrijft een scène uit het verhaal zo nauwkeurig mogelijk in een <b>prompt</b> en laat een AI-tool er een afbeelding van maken. Hoe beter je woorden, hoe beter het beeld. Daarna beoordeel je elkaars beelden.</p>
+          </div>
+          <ol style="margin:0">
+            <li>Kies een scène en lees ze opnieuw.</li>
+            <li>Bouw je prompt met het vossenrecept.</li>
+            <li>Genereer, bekijk kritisch en verbeter je prompt (versie 2).</li>
+            <li>Deel je beste beeld + prompt in de klasgalerij op Padlet.</li>
+            <li>Geef feedback op twee beelden van klasgenoten.</li>
+            <li>De klas en de jury kiezen de winnaar 🏆</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Tips</span>
+        <h3>Het vossenrecept: deze ingrediënten moeten zeker in je prompt</h3>
+        <div class="recept">
+          <div class="ingredient"><div><b>Wie?</b> Noem de personages én het dier, met uiterlijk, houding en kleding. <span class="klein">bv. “een magere rode vos in een bruine pelgrimsmantel met een staf”</span></div></div>
+          <div class="ingredient"><div><b>Wat?</b> Kies één precies <b>moment</b> en beschrijf de actie met sterke werkwoorden. <span class="klein">bv. “trekt grijnzend de wiggen uit de eik terwijl de beer vastklemt”</span></div></div>
+          <div class="ingredient"><div><b>Waar en wanneer?</b> De setting: plaats, tijdstip, seizoen, middeleeuwse details. <span class="klein">bv. “erf van een timmerman, vakwerkboerderij, vroege lenteochtend”</span></div></div>
+          <div class="ingredient"><div><b>Tekstbewijs</b>: verwerk minstens één concreet detail uit de tekst, met versnummer in je verantwoording. <span class="klein">bv. de twee wiggen (v. 653), de lemen muur van de schuur (v. 1164)</span></div></div>
+          <div class="ingredient"><div><b>Sfeer en emotie</b>: wat moet de kijker voelen? <span class="klein">bv. “spottend en dreigend”, “treurig en plechtig”</span></div></div>
+          <div class="ingredient"><div><b>Stijl</b>: kies een beeldstijl. <span class="klein">bv. middeleeuwse miniatuur, houtsnede, gravure in sepia, olieverf, eigen stripstijl.</span> Gebruik <u>geen</u> namen van bestaande striptekenaars of merken: je beeld moet origineel zijn.</div></div>
+          <div class="ingredient"><div><b>Compositie</b>: camerastandpunt en kader. <span class="klein">bv. “close-up”, “kikvorsperspectief”, “vos op de voorgrond, boeren wazig op de achtergrond”</span></div></div>
+          <div class="ingredient"><div><b>Licht en kleur</b>: <span class="klein">bv. “warm kaarslicht”, “koud maanlicht”, “palet van oker, roestoranje en donkergroen”</span></div></div>
+          <div class="ingredient"><div><b>Wat niet?</b> Sluit uit wat je niet wil. <span class="klein">bv. “geen tekst in beeld, geen moderne voorwerpen, geen tekenfilmstijl”</span></div></div>
+        </div>
+        <div class="vergelijkprompt" style="margin-top:18px">
+          <div class="mini zwak"><h4>😴 Zwakke prompt</h4><p class="klein">“Een vos en een beer in het bos.”</p><p class="klein">Geen moment, geen setting, geen stijl: de AI gokt maar wat.</p></div>
+          <div class="mini sterk"><h4>🔥 Sterke prompt</h4><p class="klein">“Middeleeuwse gravure in sepia met accenten in vossenoranje: een slanke rode vos in een pelgrimsmantel grijnst terwijl hij twee houten wiggen uit een gespleten eikenstam trekt. De kop en voorpoten van een grote bruine beer zitten klem in de stam. Erf van een timmerman bij een vakwerkboerderij, vroege lenteochtend, laag strijklicht. Op de achtergrond rennen boeren met stokken en een bijl. Spottende, dreigende sfeer, kikvorsperspectief. Geen tekst in beeld.”</p></div>
+        </div>
+        <div class="tip vos"><span>⚖️</span><div><b>AI-afspraken:</b> gebruik de tool die je school toestaat (met je schoolaccount), geen echte personen in je beeld, vermeld welke tool je gebruikte en verzin geen tekstdetails die er niet staan.</div></div>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Prompt-bouwer</span>
+        <h3>Bouw je prompt</h3>
+        <div class="raster r2">
+          <div><label class="veld" for="pw_scene">Scène</label><select id="pw_scene" data-save data-label="Promptwedstrijd – gekozen scène"></select></div>
+          <div><label class="veld" for="pw_tool">AI-tool</label><select id="pw_tool" data-save data-label="Promptwedstrijd – gebruikte AI-tool">
+            <option value="">– kies –</option><option>Microsoft Copilot (Designer)</option><option>Adobe Firefly</option><option>Canva – Magic Media</option><option>ChatGPT (beeld)</option><option>Andere tool</option></select></div>
+        </div>
+        <div class="raster r2">
+          <div><label class="veld" for="pw_wie">1. Wie?</label><input type="text" id="pw_wie" class="pw" data-save data-label="Prompt – wie"></div>
+          <div><label class="veld" for="pw_wat">2. Wat? (het precieze moment)</label><input type="text" id="pw_wat" class="pw" data-save data-label="Prompt – wat"></div>
+          <div><label class="veld" for="pw_waar">3. Waar en wanneer?</label><input type="text" id="pw_waar" class="pw" data-save data-label="Prompt – waar en wanneer"></div>
+          <div><label class="veld" for="pw_detail">4. Detail uit de tekst</label><input type="text" id="pw_detail" class="pw" data-save data-label="Prompt – tekstdetail"></div>
+          <div><label class="veld" for="pw_sfeer">5. Sfeer en emotie</label><input type="text" id="pw_sfeer" class="pw" data-save data-label="Prompt – sfeer"></div>
+          <div><label class="veld" for="pw_stijl">6. Stijl</label><input type="text" id="pw_stijl" class="pw" data-save data-label="Prompt – stijl"></div>
+          <div><label class="veld" for="pw_comp">7. Compositie</label><input type="text" id="pw_comp" class="pw" data-save data-label="Prompt – compositie"></div>
+          <div><label class="veld" for="pw_licht">8. Licht en kleur</label><input type="text" id="pw_licht" class="pw" data-save data-label="Prompt – licht en kleur"></div>
+          <div><label class="veld" for="pw_niet">9. Wat niet?</label><input type="text" id="pw_niet" class="pw" data-save data-label="Prompt – wat niet"></div>
+          <div><label class="veld" for="pw_vers">Versnummer(s) als tekstbewijs</label><input type="text" id="pw_vers" data-save data-label="Prompt – versnummers" placeholder="bv. v. 651–655"></div>
+        </div>
+        <label class="veld">Jouw prompt (automatisch samengesteld)</label>
+        <div class="promptvak" id="promptPreview">Vul de velden in…</div>
+        <ul class="check" id="promptCheck"></ul>
+        <div class="knoppen"><button class="knop" id="naarVersie1">⬇ Neem over als prompt versie 1</button><button class="knop licht" id="kopieerPrompt">📋 Kopieer</button></div>
+        <label class="veld" for="pw_prompt1">Prompt versie 1 (mag je verder herschrijven tot een vlotte tekst)</label>
+        <textarea id="pw_prompt1" data-save data-label="Prompt versie 1"></textarea>
+        <label class="veld" for="pw_prompt2">Prompt versie 2: wat verbeterde je na het eerste resultaat?</label>
+        <textarea id="pw_prompt2" data-save data-label="Prompt versie 2 (verbeterd)"></textarea>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Resultaat</span>
+        <h3>Jouw beeld</h3>
+        <div class="raster r2">
+          <div>
+            <div class="beeldvak" id="beeldvak"><span class="klein">Nog geen beeld. Upload je gegenereerde afbeelding (jpg/png).</span></div>
+            <div class="knoppen"><label class="knop licht" style="cursor:pointer">🖼️ Afbeelding kiezen<input type="file" id="beeldUpload" accept="image/*" hidden></label><button class="knop licht klein" id="beeldWis">Verwijderen</button></div>
+          </div>
+          <div>
+            <label class="veld" for="pw_link">Link naar je beeld in de klasgalerij</label>
+            <input type="url" id="pw_link" data-save data-label="Link naar beeld in de klasgalerij" placeholder="https://…">
+            <label class="veld" for="pw_reflectie">Wat deed de AI goed, wat klopte niet met de tekst?</label>
+            <textarea id="pw_reflectie" data-save data-label="Reflectie op het gegenereerde beeld"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Klasgalerij</span>
+        <h3>Zo deel je je beeld op Padlet</h3>
+        <div class="raster r2" style="align-items:start">
+          <div class="recept">
+            <div class="ingredient"><div><b>Open de klasgalerij</b> via de oranje knop “Open de klasgalerij op Padlet”. Je hebt geen account nodig.</div></div>
+            <div class="ingredient"><div><b>Maak een nieuwe post</b> met de <b>+</b>-knop (rechtsonder op het bord).</div></div>
+            <div class="ingredient"><div><b>Titel</b>: je naam + de gekozen scène. <span class="klein">bv. “Lotte V. – De valstrik voor de beer”</span></div></div>
+            <div class="ingredient"><div><b>Voeg je beeld toe</b>: klik op het upload-icoon of sleep je afbeelding in de post.</div></div>
+            <div class="ingredient"><div><b>Tekst</b>: plak je <b>prompt versie 2</b>, de AI-tool die je gebruikte en je versnummer(s) als tekstbewijs.</div></div>
+            <div class="ingredient"><div><b>Publiceer</b> je post. Kopieer daarna de link naar je post (via de drie puntjes ⋯) en plak die hierboven in het veld “Link naar je beeld in de klasgalerij”.</div></div>
+          </div>
+          <div>
+            <div class="mini">
+              <h4>💬 Feedback geven op Padlet</h4>
+              <ul class="klein" style="margin:0;padding-left:18px">
+                <li>Open de post van twee klasgenoten (je leerkracht kan zeggen wie je krijgt).</li>
+                <li>Schrijf in de <b>reacties</b> onder hun post je ⭐ <b>top</b> en je 💡 <b>tip</b> (dezelfde als in de feedbackformulieren hieronder).</li>
+                <li>Gebruik de <b>reactieknop</b> (sterren, hartje of stem) om mee te stemmen voor de winnaar.</li>
+                <li>Blijf respectvol: geef feedback op de prompt en het beeld, niet op de persoon.</li>
+              </ul>
+            </div>
+            <div class="tip vos"><span>⚠️</span><div>Post alleen je eigen AI-beeld: geen foto’s van jezelf of van anderen, geen beelden van het internet.</div></div>
+            <div style="margin-top:10px" data-link="galerij" data-tekst="Open de klasgalerij op Padlet"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Feedback</span>
+        <h3>Beoordeel twee beelden van klasgenoten</h3>
+        <p class="klein">Score per criterium: 1 = nog niet · 2 = deels · 3 = goed · 4 = sterk. Geef daarna een <b>top</b> (wat werkt) en een <b>tip</b> (concreet verbeterpunt voor de prompt).</p>
+        <div class="raster r2" id="fbForms"></div>
+        <label class="veld" for="pw_ontvangen">Welke feedback kreeg jij? Wat zou je nog aanpassen?</label>
+        <textarea id="pw_ontvangen" class="kort" data-save data-label="Ontvangen feedback op mijn beeld"></textarea>
+      </div>
+
+      <div class="kaart zacht">
+        <span class="label">Jury</span><h3>Zo wordt er gejureerd</h3>
+        <table class="rubric">
+          <tr><th>Criterium</th><th>Waar letten we op?</th></tr>
+          <tr><td>Tekstgetrouw</td><td>Herken je de scène? Kloppen personages, moment en details met de tekst?</td></tr>
+          <tr><td>Rijke prompt</td><td>Zitten alle ingrediënten van het vossenrecept erin? Precieze woordkeuze?</td></tr>
+          <tr><td>Sfeer en stijl</td><td>Past de beeldstijl bij het verhaal? Zit er spanning, spot of emotie in?</td></tr>
+          <tr><td>Origineel</td><td>Durf je een verrassend standpunt of een eigen interpretatie?</td></tr>
+          <tr><td>Verbetering</td><td>Is versie 2 aantoonbaar beter dan versie 1?</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9 ATELIER -->
+    <section class="page" id="p-atelier" data-titel="Atelier">
+      <div class="kop"><h2>Het atelier</h2><span class="stap">Stap 3 · Creatieve verwerking · Desire</span></div>
+      <p class="inleiding">Kies één creatieve methode om jouw visie op Reynaert te tonen. Klik op een kaart om ze te kiezen.</p>
+      <div class="raster r3" id="opties"></div>
+
+      <div class="kaart">
+        <span class="label">Digitale tools</span><h3>Je gereedschapskist</h3>
+        <p>Deze digitale tools kan je gebruiken voor je creatieve opdracht.</p>
+        <div class="raster r4" style="margin-top:14px">
+          <div class="mini"><h4>🎨 Canva</h4><p class="klein">Posters, Instagram-posts, memes</p></div>
+          <div class="mini"><h4>💬 Pixton</h4><p class="klein">Strips maken</p></div>
+          <div class="mini"><h4>🖼️ AI-beeld</h4><p class="klein">Copilot, Firefly, Canva Magic Media</p></div>
+          <div class="mini"><h4>🎙️ Audio</h4><p class="klein">Podcast, interview, rap opnemen</p></div>
+        </div>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Presenteren</span><h3>Bouw je presentatie volgens AIDA</h3>
+        <p class="klein">Om je klasgenoten echt te boeien, gebruik je de marketingmethode AIDA.</p>
+        <div class="aida">
+          <div class="mini"><div class="letter">A</div><h4>Attention</h4><p class="klein">Val met de deur in huis: een prikkelende stelling, een geluidsfragment of een confronterende meme. Geen saaie inleiding.</p><textarea id="aida_a" class="kort" data-save data-label="AIDA – Attention"></textarea></div>
+          <div class="mini"><div class="letter">I</div><h4>Interest</h4><p class="klein">Koppel de middeleeuwen aan het nu: welk personage of moment koos je, en welk maatschappelijk thema?</p><textarea id="aida_i" class="kort" data-save data-label="AIDA – Interest"></textarea></div>
+          <div class="mini"><div class="letter">D</div><h4>Desire</h4><p class="klein">Laat je werk schitteren: wat toon je en hoe zette je technologie en AI in?</p><textarea id="aida_d" class="kort" data-save data-label="AIDA – Desire"></textarea></div>
+          <div class="mini"><div class="letter">A</div><h4>Action</h4><p class="klein">Zet de klas aan het denken: met welke scherpe reflectievraag sluit je af?</p><textarea id="aida_a2" class="kort" data-save data-label="AIDA – Action"></textarea></div>
+        </div>
+        <div class="raster r2" style="margin-top:12px">
+          <div><label class="veld" for="at_ai">Hoe zette je AI in? Wat was de meerwaarde?</label><textarea id="at_ai" class="kort" data-save data-label="Gebruik van AI in de creatieve opdracht"></textarea></div>
+          <div><label class="veld" for="at_link">Link naar je product (Canva, OneDrive, YouTube, …)</label><input type="url" id="at_link" data-save data-label="Link naar creatief product" placeholder="https://…"></div>
+        </div>
+      </div>
+
+      <div class="kaart">
+        <span class="label">Peerfeedback</span><h3>Geef feedback op minstens twee presentaties</h3>
+        <div class="raster r2">
+          <div class="mini"><label class="veld" for="pf_at1n">Presentatie van</label><input type="text" id="pf_at1n" data-save data-label="Peerfeedback presentatie 1 – naam"><label class="veld" for="pf_at1">Top en tip</label><textarea id="pf_at1" class="kort" data-save data-label="Peerfeedback presentatie 1 – top en tip"></textarea></div>
+          <div class="mini"><label class="veld" for="pf_at2n">Presentatie van</label><input type="text" id="pf_at2n" data-save data-label="Peerfeedback presentatie 2 – naam"><label class="veld" for="pf_at2">Top en tip</label><textarea id="pf_at2" class="kort" data-save data-label="Peerfeedback presentatie 2 – top en tip"></textarea></div>
+        </div>
+      </div>
+
+      <div class="kaart zacht">
+        <span class="label">Evaluatie</span><h3>Rubric van het traject</h3>
+        <div style="overflow-x:auto"><table class="rubric" id="rubric"></table></div>
+      </div>
+    </section>
+
+    <!-- 10 SPIEGEL -->
+    <section class="page" id="p-spiegel" data-titel="De middeleeuwse spiegel">
+      <div class="kop"><h2>De middeleeuwse spiegel</h2><span class="stap">Stap 4 · Reflectie</span></div>
+      <div class="kaart donker">
+        <div class="raster r2" style="align-items:center">
+          <div><svg viewBox="0 0 200 200" style="width:160px;display:block;margin:auto"><use href="#vosLogo"/></svg></div>
+          <div><p class="stelling" style="color:#fff">Het doel: bewijzen dat deze <em>middeleeuwse moraal</em> nog altijd onze maatschappij weerspiegelt.</p></div>
+        </div>
+      </div>
+      <div class="kaart">
+        <span class="label">Opdracht stap 4</span>
+        <div class="vraag"><div class="vnr">Vraag 3</div><p>Kies <b>twee</b> van de onderstaande vragen en beantwoord ze in een korte tekst met een duidelijke structuur, <b>150–200 woorden</b>.</p></div>
+        <div id="reflectieVragen" class="raster" style="gap:6px;margin-bottom:12px"></div>
+        <textarea id="vraag3" class="groot" data-save data-label="Vraag 3 – Reflectie" data-min="150" data-max="200"></textarea>
+      </div>
+      <div class="kaart">
+        <span class="label">Leerproces</span>
+        <label class="veld" for="leerproces">Wat heb je over jezelf geleerd tijdens dit traject? Wat ging vlot, wat was moeilijk, wat neem je mee?</label>
+        <textarea id="leerproces" data-save data-label="Reflectie op het eigen leerproces"></textarea>
+      </div>
+    </section>
+
+    <!-- 11 EXIT -->
+    <section class="page" id="p-exit" data-titel="Exit ticket">
+      <div class="kop"><h2>Exit ticket</h2><span class="stap">Ken jij de kern?</span></div>
+      <p class="inleiding">Acht vragen en één zin. Geen hulpmiddelen: toon wat je echt onthouden hebt.</p>
+      <div class="kaart oef" id="oef-exit"></div>
+      <div class="kaart">
+        <span class="label">Eén zin</span>
+        <label class="veld" for="kern">Vat de kern van <i>Van den vos Reynaerde</i> samen in één zin. Waarom is het verhaal nog relevant?</label>
+        <textarea id="kern" class="kort" data-save data-label="Exit ticket – de kern in één zin"></textarea>
+      </div>
+    </section>
+
+    <!-- 12 RAPPORT -->
+    <section class="page" id="p-rapport" data-titel="Rapport">
+      <div class="kop"><h2>Jouw rapport</h2><span class="stap">Scorelijst en export</span></div>
+      <div class="raster r2">
+        <div class="kaart">
+          <span class="label">Scorelijst</span>
+          <table class="scores" id="scoreTabel"></table>
+        </div>
+        <div class="kaart">
+          <span class="label">Voortgang</span>
+          <div id="voortgangLijst"></div>
+        </div>
+      </div>
+      <div class="kaart donker">
+        <h3>Exporteer je traject als pdf</h3>
+        <p>Je krijgt een overzicht met al je antwoorden, scores en je AI-beeld. Kies in het afdrukvenster <b>“Opslaan als pdf”</b> als bestemming en lever het bestand in via Teams.</p>
+        <div class="knoppen"><button class="knop" id="exportPdf">📄 Exporteer als pdf</button><button class="knop licht" id="resetAlles">🗑️ Alles wissen</button></div>
+        <p class="klein" style="color:#d9c6a6;margin-top:10px">Tip: zet in het afdrukvenster “achtergrondafbeeldingen” uit en de marges op standaard.</p>
+      </div>
+    </section>
+
+    <!-- LERAARSHOEK (verborgen) -->
+    <section class="page" id="p-leraar" data-titel="Leraarshoek">
+      <div class="kop"><h2>Leraarshoek</h2><span class="stap">Leerplan Nederlands III-Ned-da</span></div>
+      <div class="kaart">
+        <span class="label">LPD-koppeling</span>
+        <p class="klein">Gebaseerd op het leerplan Nederlands 3de graad D/A-finaliteit (III-Ned-da, Katholiek Onderwijs Vlaanderen, D/2024/13.758/276). Deze pagina is verborgen: open ze via <code>#leraar</code> in de url, met Shift+Alt+L of door vijf keer op het vossenlogo te klikken.</p>
+        <div style="overflow-x:auto"><table class="lpdtabel" id="lpdTabel"></table></div>
+        <h4 style="margin-top:16px">Dekkingscheck</h4>
+        <ul class="klein">
+          <li><b>Volledig gedekt:</b> LPD 1, 2, 3, 4, 5, 8, 9, 11, 13, 14.</li>
+          <li><b>Gedeeltelijk:</b> LPD 6 (peerfeedback, voornamelijk in de klas), LPD 7+ (talkshow, interview, stelling), LPD 10 (taalvariëteiten: Middelnederlands, 19de-eeuws Nederlands, NT2-taal, striptaal), LPD 12 (Middelnederlandse woordvormen en spelling).</li>
+          <li><b>Niet expliciet:</b> geen. Wil je LPD 10 sterker maken, laat leerlingen dan een fragment in hun eigen tussentaal of jongerentaal herschrijven.</li>
+        </ul>
+      </div>
+      <div class="kaart">
+        <span class="label">Links</span><h3>Status van de ingestelde links</h3>
+        <p class="klein">Links stel je in bovenaan het script in dit bestand (blok <code>CONFIG.links</code>). Lege links verschijnen bij leerlingen als oranje plaatshouder.</p>
+        <ul id="linkStatus"></ul>
+      </div>
+      <div class="kaart zacht">
+        <span class="label">Auteursrecht</span>
+        <p class="klein">De Middelnederlandse tekst (Comburgse handschrift) en de berijming van J.F. Willems (1834) zijn vrij van rechten en staan in de app. De hertalingen van Verniers (2012) en Vonck (2024), de graphic novel van Legendre & Broens (2010) en het Suske en Wiske-album zijn beschermd: daarvoor verwijst de app naar je eigen exemplaren via de links in <code>CONFIG</code>.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="report"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ============ SVG-SYMBOLEN ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="vosLogo" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="#2b1d12" stroke="#e2601a" stroke-width="5"/>
+      <circle cx="100" cy="100" r="86" fill="none" stroke="#c9a25c" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <!-- oren -->
+      <path d="M46 34 L82 74 L40 86 Z" fill="#e2601a" stroke="#1a1109" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M154 34 L118 74 L160 86 Z" fill="#e2601a" stroke="#1a1109" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 46 L72 72 L48 79 Z" fill="#5a2a0c"/>
+      <path d="M150 46 L128 72 L152 79 Z" fill="#5a2a0c"/>
+      <!-- kop -->
+      <path d="M38 84 L100 64 L162 84 L148 122 L100 170 L52 122 Z" fill="#e2601a" stroke="#1a1109" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- wangen -->
+      <path d="M38 84 L52 122 L100 170 L84 128 L66 112 Z" fill="#f6ead6" stroke="#1a1109" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M162 84 L148 122 L100 170 L116 128 L134 112 Z" fill="#f6ead6" stroke="#1a1109" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- gravure-arcering -->
+      <g stroke="#9e3c0a" stroke-width="1.4" opacity=".85">
+        <path d="M84 72 L96 92"/><path d="M90 70 L100 88"/><path d="M110 70 L100 88"/><path d="M116 72 L104 92"/>
+        <path d="M60 86 L72 98"/><path d="M140 86 L128 98"/><path d="M66 82 L80 96"/><path d="M134 82 L120 96"/>
+      </g>
+      <g stroke="#b9a27e" stroke-width="1" opacity=".9">
+        <path d="M58 116 L70 126"/><path d="M64 124 L78 136"/><path d="M142 116 L130 126"/><path d="M136 124 L122 136"/>
+      </g>
+      <!-- ogen -->
+      <path d="M66 100 Q78 92 90 102 Q78 106 66 100 Z" fill="#1a1109"/>
+      <path d="M134 100 Q122 92 110 102 Q122 106 134 100 Z" fill="#1a1109"/>
+      <circle cx="82" cy="100" r="2" fill="#f0c060"/><circle cx="118" cy="100" r="2" fill="#f0c060"/>
+      <!-- snuit -->
+      <path d="M92 158 L100 172 L108 158 Z" fill="#1a1109"/>
+      <path d="M100 120 L100 156" stroke="#1a1109" stroke-width="1.5" opacity=".5"/>
+    </symbol>
+    <symbol id="poot" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="16" rx="5" ry="4.2" fill="currentColor"/>
+      <ellipse cx="5.5" cy="10" rx="2.2" ry="2.8" fill="currentColor"/>
+      <ellipse cx="9.5" cy="6" rx="2.2" ry="2.8" fill="currentColor"/>
+      <ellipse cx="14.5" cy="6" rx="2.2" ry="2.8" fill="currentColor"/>
+      <ellipse cx="18.5" cy="10" rx="2.2" ry="2.8" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+/* =====================================================================
+   CONFIG – LEERKRACHT: VUL HIER JE EIGEN LINKS IN
+   Laat een link leeg ('') om een duidelijke plaatshouder te tonen.
+   ===================================================================== */
+const CONFIG = {
+  links: {
+    luisterversie: 'https://soundcloud.com/george-788563099/de-reynaert-in-het-middelnederlands', // De Reynaert in het Middelnederlands (Reynaert Boek)
+    video_vossen:  'https://youtu.be/h1LOj5e3ZfU?si=sYG9r4fcMErKne_Q',   // video "VOSSEN: introductie" (The Phoebus Foundation)
+    handschrift:   'https://digital.wlb-stuttgart.de/sammlungen/sammlungsliste/werksansicht?tx_dlf%5Bdouble%5D=0&tx_dlf%5Bid%5D=14451&tx_dlf%5Border%5D=title&tx_dlf%5Bpage%5D=388&cHash=c4532f335eb5ed4d751a031a433e2911',
+    verniers:      'https://www.reynaertgenootschap.be/teksten/', // officiële downloadpagina (Reynaertgenootschap)
+    nt2:           'https://ozcsvorselaar-my.sharepoint.com/:b:/g/personal/p046997_ozcsvorselaar_be/IQAl0M3fNBFiWhddQoCr1cjPAVQt2yYd-bIvzCqiYxCMRT4?e=n77nxK',   // Iedereen Reynaert (Teams)
+    legendre:      'https://ozcsvorselaar-my.sharepoint.com/:b:/g/personal/p046997_ozcsvorselaar_be/IQCoH2_gS7K7VUAtRuRIpLqyAX6sO1XhBdN5SFPgM5_goP8?e=ClxC8M',   // graphic novel Legendre & Broens (Teams)
+    suskewiske:    'https://ozcsvorselaar-my.sharepoint.com/:b:/g/personal/p046997_ozcsvorselaar_be/IQDPxI7oLYX2WgRClj4jCBrUAWOWiMepkVoczCPaUnbK6Us?e=3Eo0Hv',   // Suske en Wiske 257 – De Rebelse Reinaert (Teams)
+    madoc:         'https://youtu.be/Tdsx3clIpNE?si=omB62m6KCyPIDDdw',   // theatervoorstelling Madoc (YouTube)
+    galerij:       'https://padlet.com/janreynders_tdgw/promptwedstrijd-reynaert-s0261b0v6uaoshog6el9'    // klasgalerij promptwedstrijd (Padlet)
+  }
+};
+const LINK_NAMEN = {
+  luisterversie:'Luisterversie Middelnederlands', video_vossen:'Video VOSSEN (Phoebus Foundation)', handschrift:'Comburgse handschrift (WLB Stuttgart)',
+  verniers:'Hertaling Walter Verniers', nt2:'Iedereen Reynaert (NT2)', legendre:'Graphic novel Legendre & Broens', suskewiske:'Suske en Wiske – De Rebelse Reinaert',
+  madoc:'Theatervoorstelling Madoc', galerij:'Klasgalerij promptwedstrijd'
+};
+
+/* =====================================================================
+   NAVIGATIE
+   ===================================================================== */
+const PAGINAS = [
+  {id:'start',   titel:'De poort',               emo:'🏰'},
+  {id:'vosleeft',titel:'De vos leeft!',          emo:'📣'},
+  {id:'context', titel:'Het hof in context',     emo:'📜'},
+  {id:'webquest',titel:'Vossenjacht online',     emo:'🔎'},
+  {id:'bieb',    titel:'Bibliotheek',            emo:'📚'},
+  {id:'scenes',  titel:'Scènevergelijker',       emo:'⚖️'},
+  {id:'oefen',   titel:'Oefenzaal',              emo:'🎯'},
+  {id:'prompt',  titel:'Promptwedstrijd',        emo:'🖼️'},
+  {id:'atelier', titel:'Atelier',                emo:'🎨'},
+  {id:'spiegel', titel:'De middeleeuwse spiegel',emo:'🪞'},
+  {id:'exit',    titel:'Exit ticket',            emo:'🎟️'},
+  {id:'rapport', titel:'Rapport',                emo:'📄'}
+];
+
+/* =====================================================================
+   WOORDVERKLARING MIDDELNEDERLANDS
+   ===================================================================== */
+const GLOSS = {
+"bouke":"boeken","maecte":"maakte","dicken":"vaak","waecte":"wakker lag","vernoyde":"ergerde (zich)","haerde":"erg, hevig","avonture":"avonturen","dietsche":"de volkstaal (Middelnederlands)","onghemaket":"niet (op)geschreven","vulscreven":"helemaal uitgeschreven","vijte":"levensverhaal (Latijn: vita)","soucken":"(op)zoeken","walschen":"Franse","boucken":"boeken","moete":"moge","ziere":"zijn","hulpen":"hulp","jonnen":"gunnen","keert":"richt (zich)","zin":"verstand, gedachten","bidde":"vraag","beghin":"begin","beede":"zowel","dorpren":"lomperiken (onhoofse mensen)","doren":"dwazen","ofte":"als, indien","commen":"komen","rijme":"verzen","woort":"woorden","onnutte":"nutteloos","ghehoort":"gehoord","onbescaven":"ongemoeid (niet bijschaven)","slachten":"lijken op","raven":"raaf","emmer":"altijd","malsch":"eigenwijs","valsch":"slecht, verknoeid","heeten":"heten","soudens":"zouden het","begheven":"opgeven; v. 369: in het klooster getreden","dor":"omwille van","ghestille":"stilte","ghebeden":"gevraagd","groeter":"grote","hovesscheden":"hoofsheid, beschaafdheid","soe":"zij","bat":"vroeg","begripic":"bekritiseer ik","eeren":"eer","pleghen":"gewoon zijn (te doen)","hoofschelike":"hoofs, beschaafd","arem":"arm","rike":"rijk","verstaen":"begrijpen","sinne":"verstand","hoert":"hoor","tsinxen":"Pinksteren","haghe":"haag, struikgewas","loveren":"bladeren","bevaen":"bedekt","coninc":"koning","crayeren":"laten uitroepen","waende":"dacht","hijs":"hij het","gheval":"geluk","love":"roem","doe":"toen","sconinx":"van de koning","diere":"dieren","groet":"groot","cleene":"klein","sonder":"behalve","mesdaen":"misdaan, kwaad gedaan","hire":"hij er","dorste":"durfde","besculdich":"schuldig","ontsiet":"is bang","ghesciet":"gebeurd","scuwedi":"schuwde hij","crancken":"slechte","lof":"naam, reputatie","versamet":"verzameld","niemen":"niemand","hine":"hij niet","claghene":"klagen","fellen":"gemene, wrede","baerde":"snorharen","claghe":"aanklacht","maghe":"familieleden","ghinghen":"gingen","begonste":"begon","saen":"meteen","heere":"heer","hu":"u, uw","edelheit":"edelmoedigheid","ghenade":"genade","ontfaerme":"heb medelijden met","miere":"mijn","scade":"schade","ontfaen":"ontvangen","groeten":"grote","lachter":"schande","dandre":"het andere","dies":"daarvan","wijf":"vrouw","hevet":"heeft","verhoert":"onteerd (verkracht)","kindre":"kinderen","mesvoert":"mishandeld","beseekede":"bepiste","noint":"nooit","staer":"stekeblind","blent":"blind","berghe":"heuvel","dale":"dal","ghevaren":"aangetrokken","bare":"lijkbaar","hinne":"hen, kip","croppe":"krop, keel","hoeft":"hoofd","vederen":"veren","zeere":"erg, hevig","weder":"beide","zijden":"kanten","baren":"lijkbaar","hane":"haan","wijde":"wijd en zijd","mare":"beroemd","wijlen":"vroeger","vrauwe":"vrouwe","coninclike":"als koning","huwen":"uw","gheboden":"afgekondigd","oec":"ook","voghelen":"vogels","brochte":"bracht","niemare":"nieuws","clusenare":"kluizenaar","zware":"zware boete","pine":"boetedoening","toechde":"toonde","palster":"pelgrimsstaf","slavine":"pelgrimsmantel","elmare":"Elmare (een klooster)","scerpe":"ruwe, schurende","hare":"haar (bez.); v. 374: haren boetekleed","mooghdi":"moogt gij","hoede":"voorzichtigheid","scole":"klooster","vergheven":"opgegeven","vleesch":"vlees","smout":"vet","hout":"oud","zielen":"ziel","telen":"zorgen voor","middach":"middaggebed","noene":"gebed van het negende uur","priemen":"ochtendgebed","neven":"naast","eere":"een","sceede":"afscheid","lesen":"bidden, lezen","crede":"geloofsbelijdenis","blide":"blij","onvervaert":"zonder angst","broede":"kroost",
+"lamfreyde":"Lamfroyt (de timmerman)","temmerman":"timmerman","eecke":"eik","huten":"uit het","woude":"woud","ontwee":"in tweeën","clieven":"splijten","wegghen":"wiggen","ghesleghen":"geslagen","ontdaen":"opengespleten","arde":"zeer","louch":"lachte","ghevouch":"genot, buitenkansje","goem":"aandacht","boem":"boom","honichs":"honing","utermaten":"buitengewoon","prouft":"probeer","kele":"keel","buuc":"buik","nochtan":"toch","dwinghen":"beheersen","dincket":"lijkt","raten":"raten","hetet":"eet het","zeden":"fatsoen","maten":"mate","verdervet":"te gronde richt","ontheert":"onteerd","onthervet":"onterfd","soete":"lieve","oem":"oom","mesquame":"(iets ergs) overkwam","yet":"iets","sorghet":"maak u zorgen","waendi":"denkt gij","onvroet":"dom","mate":"matigheid","tallen":"in elk","spele":"spel","vervaert":"bang","crupet":"kruip","ghewin":"voordeel","verdoren":"verdwazen","thoeft":"het hoofd","horen":"oren","voerdere":"voorste","voete":"poten","poghede":"deed zijn best","brac":"trok los","huter":"uit de","eecken":"eik","smeeken":"vleien, slijmen","ghevanghen":"gevangen","neve":"neef","boesheden":"ellende","achte":"sluwheid","liste":"list","crachte":"kracht","gheere":"geen enkele","ontgaen":"ontsnappen","ghevaen":"gevangen","raeddi":"raadt gij","coene":"dapper","bedroghen":"bedrogen","briesschen":"brullen","dulen":"razen","mulen":"muil","pijnde":"probeerde","verloren":"verloren; v. 696: tevergeefs","nemmermeer":"nooit meer",
+"vaert":"tocht","papen":"pastoor","scuere":"schuur","erdinen":"lemen","muere":"muur","beloken":"omsloten","broken":"ingebroken","tornich":"woedend","gram":"kwaad","strec":"strik","vane":"vangen","wrake":"wreken","felle":"gemene","traghe":"traag","lat":"laks","gripen":"grijpen","muse":"muizen","pipen":"piepen","sat":"verzadigd","beiden":"wachten","tavont":"vanavond","sceiden":"uit elkaar gaan","morghin":"morgen","spaert":"spaart","heten":"eten","herberghen":"onderkomen, huis","baraet":"bedrog","besteecse":"besteel ik ze","noode":"met tegenzin","bloode":"bang","wanen":"waarvandaan","wanc":"aarzeling","scaemde":"schaamde","spranc":"sprong","ongherec":"ongemak","hijt":"hij het","hoende":"bespotte, bedroog","gheware":"gewaar","roupen":"roepen","wroughede":"verraadde","gheroup":"geschreeuw","jammerliken":"jammerlijk","ghelate":"gedrag","strate":"weg","vindise":"vindt ge ze","taflen":"tafel","wiltbraet":"wildbraad","hatet":"versmaadt","verteert":"opeet","sauder":"zou er","saeuse":"saus","hovesch":"hoffelijk","cnape":"jongen","singhet":"zingt","lanc":"langer","bet":"beter","pleecht":"is het gewoonte","verghave":"gave","gheweldich":"machtig","mordenare":"moordenaar","bliscap":"vreugde","delijt":"plezier","ongheval":"ongeluk","ghal":"krijste","ontspranc":"schrok wakker",
+"heyden":"heide","scone":"beste","suchtic":"zucht ik","beve":"beef","redene":"woorden","pape":"priester","claerre":"zuiverder","andwoerde":"antwoordde","verloven":"afzweren","diefte":"diefstal","roef":"roof","loef":"blad (= niets waard)","ghenaden":"genade","mesdaden":"misdaden","confiteor":"‘ik beken’ (Latijn)","cater":"kater","walschedi":"spreekt gij Frans?","jeghen":"tegen","crune":"kruin, kop","vaen":"vangen","huus":"huis",
+/* Willems 19de eeuw */
+"magen":"familieleden","kranke":"slechte","duchten":"vrezen","misbaar":"gejammer","spiên":"wiggen","noô":"met tegenzin","blo":"bang","verbeiden":"wachten op","bestig":"stevig, goed","prangen":"klemmen","koen":"dapper","schroom":"angst, aarzeling"
+};
+
+/* =====================================================================
+   TEKSTEN
+   ===================================================================== */
+const PROLOOG = {start:1, tekst:`Willem, die vele bouke maecte,
+Daer hi dicken omme waecte,
+Hem vernoyde so haerde
+Dat die avonture van Reynaerde
+In Dietsche onghemaket bleven
+- Die Willem niet hevet vulscreven -
+Dat hi die vijte van Reynaerde soucken
+Ende hise na den Walschen boucken
+In Dietsche dus hevet begonnen.
+God moete ons ziere hulpen jonnen.
+Nu keert hem daer toe mijn zin
+Dat ic bidde in dit beghin
+Beede den dorpren enten doren,
+Ofte si commen daer si horen
+Dese rijme ende dese woort,
+Die hem onnutte sijn ghehoort,
+Dat sise laten onbescaven.
+Te vele slachten si den raven,
+Die emmer es al even malsch.
+Si maken sulke rijme valsch
+Daer si niet meer of ne weten
+Dan ic doe, hoe datsi heeten
+Die nu in Babilonien leven.
+Daden si wel, si soudens begheven.
+Dat en segghic niet dor minen wille:
+Mijns dichtens ware een ghestille,
+Ne hads mi eene niet ghebeden
+Die in groeter hovesscheden
+Gherne keert hare saken.
+Soe bat mi dat ic soude maken
+Dese avontuere van Reynaerde.
+Al begripic die grongaerde
+Ende die dorpren ende die doren,
+Ic wille dat die ghene horen
+Die gherne pleghen der eeren
+Ende haren zin daer toe keeren
+Datsi leven hoofschelike,
+Sijn si arem, sijn si rike,
+Diet verstaen met goeden sinne.
+Nu hoert hoe ic hier beghinne!`};
+
+const SCENES = [
+ {id:'hofdag', emo:'👑', titel:'De hofdag met de klachten', kort:'Iedereen klaagt over Reynaert',
+  vindplaats:{comburg:'vv. 41–282', nt2:'hoofdstuk 1–2', verniers:'het begin van het verhaal (vanaf v. 41)', legendre:'de eerste pagina’s na de proloog', sw:'zoek de scène aan het hof van koning Nobel'},
+  mnl:{start:41, tekst:`Het was in eenen tsinxen daghe
+Dat beede bosch ende haghe
+Met groenen loveren waren bevaen.
+Nobel, die coninc, hadde ghedaen
+Sijn hof crayeren over al
+Dat hi waende, hadde hijs gheval,
+Houden ten wel groeten love.
+Doe quamen tes sconinx hove
+Alle die diere, groet ende cleene,
+Sonder vos Reynaert alleene.
+Hi hadde te hove so vele mesdaen
+Dat hire niet dorste gaen.
+Die hem besculdich kent, ontsiet!
+Also was Reynaerde ghesciet
+Ende hier omme scuwedi sconinx hof
+Daer hi in hadde crancken lof.
+Doe al dat hof versamet was,
+Was daer niemen, sonder die das,
+Hine hadde te claghene over Reynaerde,
+Den fellen metten grijsen baerde.
+Nu gaet hier up eene claghe.
+Isingrijn ende sine maghe
+Ghinghen voer den coninc staen.
+Ysengrijn begonste saen
+Ende sprac: "Coninc, heere,
+Dor hu edelheit ende dor hu eere
+Ende dor recht ende dor ghenade,
+Ontfaerme hu miere scade
+Die mi Reynaert heeft ghedaen,
+Daer ic af dicken hebbe ontfaen
+Groeten lachter ende verlies.
+Voer al dandre ontfaerme hu dies
+Dat hi mijn wijf hevet verhoert
+Ende mine kindre so mesvoert
+Dat hise beseekede daer si laghen,
+Datter twee noint ne saghen
+Ende si worden staer blent.`},
+  willems:`'t Was omtrent de Sinxendagen.
+Over bossen, over hagen
+Hing het groene lenteloof.
+Koning Nobel riep ten hoov'
+Al wie hij, om hof te houden,
+Roepen kon uit veld en wouden.
+Vele dieren kwamen daar,
+Groot en klein, een bonte schaar.
+Reinaert vos, vol slimme treken,
+Bleef alleen het hof ontweken;
+Want hij had te veel misdaan
+Om er heen te durven gaan.
+Die zich schuldig kent, wil vluchten.
+Reinaert had er veel te duchten;
+Daarom schuwde hij het hof,
+En dit bracht hem kranke lof.
+Toen het hof vergaderd was,
+Hield men daar (doch niet de das)
+Grote klachten, groot misbaar,
+Over Reinaert, ros van haar.
+Hoort eens wat een bitter klagen!
+Isengrim en al zijn magen
+Gingen voor de koning staan.
+Isengrim, de wolf, ving aan:
+‘Edel vorst, genadig heer,
+Om uw hoogheid, om uw eer, …`,
+  navertelling:`Het is Pinksteren en het hele bos staat in bloei. Koning Nobel, de leeuw, roept alle dieren samen voor een feestelijke hofdag. Iedereen komt – behalve Reynaert. De vos heeft zoveel op zijn kerfstok dat hij zich niet durft te vertonen. En terecht: zodra het hof bijeen is, regent het klachten. Isegrim de wolf trapt af. Met plechtige woorden smeekt hij de koning om recht: Reynaert heeft zijn vrouw onteerd en zijn welpen zo toegetakeld dat ze blind werden. De hond, de kater en de bever volgen met nieuwe beschuldigingen. Alleen de das Grimbeert, Reynaerts neef, neemt het op voor zijn oom.`,
+  opvallend:'Willem opent met een idyllisch lentebeeld (Pinksteren, groene bladeren), net zoals een ridderroman. Waarom is dat ironisch als je weet wat er volgt? Vergelijk ook hoe uitgebreid elke versie de klachten weergeeft.'
+ },
+ {id:'coppe', emo:'🐔', titel:'De moord op de kip', kort:'Cantecleer en de lijkstoet van Coppe',
+  vindplaats:{comburg:'vv. 283–470', nt2:'hoofdstuk 3', verniers:'vanaf v. 283', legendre:'zoek de lijkstoet met de haan', sw:'zoek de scène met de haan en de kip'},
+  mnl:{start:283, tekst:`Doe Grimbert stont in dese tale,
+Saghen si van berghe te dale
+Canticler commen ghevaren
+Ende brochte up eene bare
+Eene doode hinne ende hiet Coppe,
+Die Reynaert hadde bi den croppe
+Hoeft ende hals af ghebeten.
+Dit moeste nu de coninc weten.
+Canteclere quam voer de bare gaende
+Sine vederen zeere slaende.
+In weder zijden van der baren
+Ghinc een hane wijde mare.
+Die een hane hiet Cantaert,
+Daer wijlen na gheheeten waert
+Vrauwe Alenten goeden hane.`},
+  willems:`[…] Van een berg af Canteclaer:
+Voor hem droeg men op een baar
+Ene hin, geheten Coppe:
+Reinaert had die bij de krop
+'t Hoofd moorddadig afgebeten:
+Dit moest nu de koning weten.
+Hare vader, Canteclaer,
+Volgde al krijsend achterna,
+Sloeg zijn vedren op en aan.
+Rechts en links hem ging een haan:
+D'een hiet Kraaiaert, zo ik mene;
+(Schoner haan en was er gene!)
+Cantaert ging aan d'andre kant:
+Beide droegen in hun hand
+Brandend waslicht, lang en groot,
+Roepende om hun zusters dood:
+(Want zij waren alle twee
+Coppe's broeders) ‘Wee! o wee!’
+Pinte en Sprote droegen beide
+'t Dierbaar zusterlijk. Men schreide,
+Dat men 't kermen en 't gekrijt
+Horen kon van wijd en zijd.`,
+  navertelling:`Net als Grimbeert zijn oom heeft verdedigd, daalt er een treurige stoet de heuvel af. Cantecleer de haan loopt voorop en slaat wanhopig met zijn vleugels. Achter hem wordt een lijkbaar gedragen met zijn dochter Coppe: Reynaert heeft haar de kop afgebeten. Twee hanen lopen naast de baar met brandende kaarsen en jammeren om hun zus. Het bewijs ligt nu letterlijk aan de voeten van de koning, en de verdediging van Grimbeert valt in duigen. Coppe krijgt een plechtige begrafenis, met een grafschrift.`,
+  opvallend:'Een kip krijgt een begrafenis als een edelvrouw, met kaarsen en een grafschrift. Is dat ontroerend of grappig? Hoe brengt elke versie die mengeling van treurig en komisch?'
+ },
+ {id:'bekering', emo:'🙏', titel:'De “bekering” van Reynaert', kort:'De vos als kluizenaar en zijn biecht',
+  vindplaats:{comburg:'vv. 362–392 (kluizenaar) en vv. 1430–1691 (biecht)', nt2:'hoofdstuk 3 en 6', verniers:'vv. 362–392 en vanaf v. 1430', legendre:'zoek de kluizenaar en de biecht bij Grimbeert', sw:'zoek een scène waarin Reynaert zich vroom voordoet'},
+  mnl:{start:362, tekst:`Dochte mi daer an ghescreven,
+Dat ghi haddet coninclike
+Over alle huwen rike
+Alle dieren gheboden vrede
+Ende oec allen voghelen mede.
+Oec brochte hi mi ander niemare
+Ende seide dat hi ware
+Een begheven clusenare
+Ende hi hadde ghedaen vele zware
+Voer sine zonden meneghe pine.
+Hi toechde mi palster ende slavine,
+Die hi brochte van der Elmare,
+Daer onder eene scerpe hare.
+Doe sprac hi: 'Heere Cantecleer,
+Nu mooghdi wel vor waert meer
+Van mi sonder hoede leven.
+Ic hebbe bi der scole vergheven
+Al vleesch ende vleesch smout.
+Ic bem voert meer so hout,
+Ic moet miere zielen telen.
+Gode willic hu bevelen.
+Ic ga daer ic hebbe te doene.
+Ic hebbe middach ende noene
+Ende priemen te segghene van den daghe.'
+Doe nam hi neven eere haghe
+Sinen wech. Te dien ghesceede
+Ghinc hi lesen sinen crede.
+Ic wart blide ende onvervaert
+Ende ghinc te minen kindren waert
+Ende was so wel al sonder hoede,
+Dat ic al met minen broede`},
+  mnl2:{start:1430, titel:'Later: de biecht bij Grimbeert', tekst:`Nu hoert wat Reynaert heeft ghedaen
+Teerst dat hi quam an der heyden.
+Hi sprac te Grimbeerte ende zeide:
+"Grimbert, scone, wel soete neve,
+Van zorghen suchtic ende beve.
+Lieve neve, ic wille gaen
+- Nu hoert mine redene saen -
+Te biechten hier te di:
+Hier nes ander pape bi.
+Hebbic mine biechte ghedaen,
+Hoe so die saken sijn vergaen,
+Mine ziele sal te claerre wesen."
+Grimbeert andwoerde na desen:
+"Oem, wildi te biechten gaen,
+So moetti dan verloven saen
+Alle diefte ende allen roef,
+Of en diet hu niet een loef."
+"Dat weetic wel," sprac Reynaert,
+"Grimbeert, nu hoert haer waert
+Ende vandet mi geraden.
+Siet, ic comme hu te ghenaden
+Van alle gader minen mesdaden.
+Nu hoert, Grimbeert, ende verstaet:
+Confiteor pater, mater,
+Dat ic den otter ende den cater
+Ende alle diere hebbe mesdaen.
+Daer af willic mi in biechten dwaen."
+Grimbeert sprac: "Oem, walschedi?
+Of ghi yet wilt, spreect jeghen mi
+In Dietsche, dat ict mach verstaen."`},
+  willems:`Waar uw zegel vast aan was.
+'Ik vernam, toen ik die las,
+Dat ge, o vorst! zeer wijselijk
+Door geheel uw koninkrijk
+Hadt verkondigd uwe vrede
+Aan gedierte, en voglen mede.
+Bovendien zei mij de vos,
+Dat hij voortaan (vrij en los
+Van de valse wereldvreugd)
+In een kluis voor God en deugd
+Leven ging op blote voeten,
+Om zijn zondenkwaad te boeten.
+Hij vertoonde mij de staf,
+Die men hem in Elmaer gaf,
+Kap, en koorde, en 't kleed van haar.
+‘Dank zij God, heer Canteclaer’,
+Sprak hij, ‘'t is met mij gedaan
+In de wereld, en voortaan
+Zult gij van geen roof meer weten.
+'k Mag geen vlees of vet meer eten.
+'t Voegt mij, oud, en 't leven moe,
+Dat ik voor mijn ziel wat doe.
+'k Ga dus voor de hemel leven. …`,
+  navertelling:`Cantecleer vertelt hoe Reynaert hem bedroog. De vos kwam af met een brief met het zegel van de koning: er gold vrede voor alle dieren en vogels. Reynaert beweerde bovendien dat hij kluizenaar geworden was. Hij toonde zijn pelgrimsstaf, zijn mantel en zijn ruwe boetekleed, zwoer dat hij nooit meer vlees zou eten en vertrok om zijn gebeden te zeggen. De haan liet zich geruststellen en liet zijn kinderen vrij rondlopen … met dodelijke gevolgen. Later speelt Reynaert hetzelfde spel met Grimbeert: onderweg naar het hof ‘biecht’ hij zijn zonden en begint hij zelfs in het Latijn. Is hij echt bekeerd, of is ook dit theater?`,
+  opvallend:'Reynaert begint zijn biecht met een paar Latijnse woorden en Grimbeert vraagt of hij Frans spreekt. Wat zegt dat over de vos, en over het publiek dat hierom moest lachen? Hoe brengen de moderne versies dat taalgrapje?'
+ },
+ {id:'beer', emo:'🐻', titel:'De valstrik voor de beer', kort:'Bruun vast in de eik',
+  vindplaats:{comburg:'vv. 476–1000 (de val: vv. 647–697)', nt2:'hoofdstuk 4', verniers:'vanaf v. 476', legendre:'zoek Bruun bij de eik van Lamfroyt', sw:'zoek de beer en de honing'},
+  mnl:{start:647, tekst:`Wildi horen van Lamfreyde?
+Dat waer was, eist somen mi seide,
+Een temmerman van goeden love
+Ende hadde bi sinen hove
+Eene eecke brocht huten woude
+Die hi ontwee clieven soude
+Ende hadde twee wegghen daer in ghesleghen,
+Also temmermans noch pleghen.
+Die eecke was ontdaen wel wijde.
+Des was Reynaert arde blide.
+Te Brunen sprac hi ende louch:
+"Siet hier hu grote ghevouch,
+Brune, ende nemet wel goem.
+Hier in desen selven boem
+Es honichs utermaten vele.
+Prouft of ghijs in huwe kele
+Ende in huwen buuc moghet bringhen.
+Nochtan suldi hu selven dwinghen:
+Al dincket hu goet die honich raten,
+Hetet te zeden ende te maten,
+Dat ghi hu selven niet verdervet.
+Ic ware ontheert ende onthervet,
+Wel soete oem, mesquame hu yet."
+Brune sprac: "Reynaert, ne sorghet niet.
+Waendi dat ic bem onvroet?
+Mate es tallen spele goet."
+"Ghi secht waer," sprac Reynaerd,
+"Waer omme bem ic oec vervaert?
+Gaet toe ende crupet daer in."
+Reynaert peinsde om zijn ghewin
+Ende Brune liet hem so verdoren,
+Dat hi thoeft over die horen
+Ende die twee voerdere voete in stac
+Ende Reynaert poghede dat hi brac
+Die wegghen beede huter eecken.
+Die daer te voren ghinc so smeeken,
+Bruun, bleef ghevanghen in den boem.
+Nu hevet de neve sinen oem
+In boesheden bracht met sulker achte,
+Dat hi met liste no met crachte
+In gheere wijs ne can ontgaen
+Ende biden hoefde staet ghevaen.
+Wat raeddi Brunen te doene?
+Dat hi was sterc ende coene
+Sal hem niet ghehelpen moghen.
+Hi sach wel hi was bedroghen.
+Hi began briesschen ende dulen.
+Hi was ghegrepen bi zier mulen
+So vaste ende bi den voeten voren:
+Al dat hi pijnde was verloren.
+Hine waende nemmermeer ontgaen.`},
+  willems:`Aldus kwamen zij gelopen
+Bij een hofstee in de buurt,
+Die aan Lamfried was verhuurd,
+Lamfried, die ook timmren kon,
+En zijn brood met ere won.
+Op het voorplein lag er toen
+Zekre boom, een eik, nog groen,
+Waar men, om hem voorts te zagen,
+Weerzijds spiên had ingeslagen,
+Dat hij gaapte breed en wijd.
+Reinaert zag 't, en was verblijd,
+En hij sprak, om Bruin te lokken:
+‘Lieve oom, hier zijn de brokken!
+Deze boom, van binnen hol,
+Is van lekkre honig vol:
+Kom, en slik hem door uw keel.
+Maar, ik bid u, niet te veel!
+Wees toch matig met die dingen.
+'k Raad u, wil u wat bedwingen
+In uw lust naar honigraat!
+Al te veel is zeker kwaad.
+Kwaamt gij hier tot lijfsverderven,
+Lieve oom, ik zou 't besterven;
+'k Ware onteerd mijn leven lang’.
+Bruin sprak: ‘Reinaert, wees niet bang
+Dat ik 't nu verknoeien zal:
+Matigheid past overal’.
+- ‘Dat is waar', sprak Rein, ‘heer oom!
+'t Is wel dwaas, dat ik nog schroom,
+Waarlijk! kom en kruip er in!’
+Bruin, in zijn verdwaasde zin,
+Liet zich nu zo ver bekoren,
+Dat hij 't hoofd, tot over d'oren,
+En zijn voorste poten stak
+In de splete. Reinaert brak
+Toen de spie uit d'eikeboom;
+En zo liet hij nu zijn oom
+Deerlijk vastgeklemd in prangen,
+En verraderlijk gevangen.
+Wat zal Bruin nu kunnen doen?
+Dat hij sterk is, rap en koen,
+Zal hem weinig helpen mogen.
+'t Bleek hem nu, hij was bedrogen.
+Hoofd en poot zat vast er in.
+Kracht of list bracht geen gewin.`,
+  navertelling:`Bruun de beer moet Reynaert naar het hof brengen. De vos lokt hem met de belofte van honing naar het erf van de timmerman Lamfroyt. Daar ligt een eik die half opengespleten is met twee wiggen. ‘Hier zit massa’s honing in,’ zegt Reynaert, ‘maar eet met mate!’ Bruun is gulzig, maar vol zelfvertrouwen: matigheid is altijd goed, zegt hij nog. Dan steekt hij zijn kop en voorpoten in de spleet. Reynaert trekt de wiggen weg: de stam klapt dicht en de beer zit muurvast. Hij brult en raast, maar zijn kracht helpt hem niet. En dan komen de dorpelingen eraan, met stokken en bijlen…`,
+  opvallend:'Reynaert waarschuwt Bruun om “met mate” te eten, en Bruun antwoordt met een spreekwoord over matigheid. Waarom is dat ironisch? Merk ook op hoe Willems kortere, huppelende versregels gebruikt dan Willem.'
+ },
+ {id:'kat', emo:'🐈', titel:'De valstrik voor de kat', kort:'Tibeert in de strik van de pastoor',
+  vindplaats:{comburg:'vanaf v. 1011 (de val: vv. 1157–1227)', nt2:'hoofdstuk 5', verniers:'vanaf v. 1011', legendre:'zoek Tibeert in de schuur', sw:'zoek de kat en de muizen'},
+  mnl:{start:1160, tekst:`Tybeert ende sijn oem Reynaert
+Ende liepen daer si loepen wilden
+Datsi nye toghel up hilden,
+Eer si quamen tes papen scuere,
+Die met eenen erdinen muere
+Al omme ende omme was beloken,
+Daer Reynaert in was te broken
+Des ander daghes daer te voren
+Doe die pape hadde verloren
+Eenen hane die hi hem nam.
+Hier omme was tornich ende gram
+Des papen sone Martinet
+Ende hadde voer dat gat gheset
+Een strec den vos mede te vane.
+Dus gherne wrake hi den hane.
+Dit wiste Reynaert, dat felle dier,
+Ende sprac: "Neve Tybeert, hier,
+Crupet in dit selve gat.
+Ne weset traghe no lat.
+Gaet al omme ende omme gripen.
+Hoert hoe die muse pipen!
+Keert weder huut als ghi zijt sat.
+Ic sal hier bliven voer dit gat
+Ende sal hu hier buten beiden.
+Wine moghen niet tavont sceiden.
+Morghin gaen wi te hove waert.
+Tybeert siet dat ghi niet en spaert.
+Gaet heten ende laet ons keeren
+Te miere herberghen met eeren.
+Mijn wijf sal ons wel ontfaen."
+"Willic te desen gate in gaen?
+Wat sechdi, Reynaert, eist hu raet?
+Die papen connen vele baraet,
+Ic besteecse arde noode."
+"O wy, Tybeert, twi sidi bloode?
+Wanen quam huwer herten desen wanc?"
+Tybeert scaemde hem ende spranc
+Daer hi vant groet ongherec,
+Want eer hijt wiste, was hem een strec
+Omme sinen hals arde vast.
+Dus hoende Reynaert sinen gast.
+Alse Tybeert gheware wart
+Des strecs, wart hi vervaert
+Ende spranc voert. Dat strec liep toe.
+Tybeert moeste roupen doe
+Ende wroughede hem selven dor den noot.
+Hi makede een gheroup so groot
+Met eenen jammerliken ghelate,
+Dat Reynaert hoerde up der strate,
+Buten, daer hi alleene stoet,
+Ende riep: "Vindise goet,
+Die muse, Tybeert, ende vet?
+Wiste nu dat Martinet,
+Dat ghi ter taflen satet
+Ende dit wiltbraet dus hatet,
+Dat ghi verteert in weet hoe,
+Hi sauder hu saeuse maken toe.
+So hovesch een cnape es Martinet!
+Tybeert, ghi singhet in lanc so bet.
+Pleecht men tes coninx hove des?"`},
+  willems:`'s Kosters zoon had nu voor 't gat,
+Waar de vos was doorgeraakt,
+Met een koord een strik gemaakt,
+Om het dier alzo te vaân,
+En een roof, zo stout bestaan,
+Op zijn dievenhuid te wreken.
+Reinaert, vol van slimme treken,
+Wist wat hem was voorbereid.
+‘Tibert’, heeft hij toen gezeid,
+‘Lieve neef, hier is het gat,
+Waar gij door moet; eet u zat
+Aan de muizen, daar we om liepen!
+Hoor! mij dunkt, ik hoor ze piepen.
+Kruip er in, en keer verzaad;
+Want het wordt waarachtig laat.
+'k Zal van buiten u verbeiden;
+'t Voegt mij niet van u te scheiden.
+Eet dus spoedig muis op muis;
+Toe! mijn wijf verwacht ons thuis’.
+- ‘Zou ik durven, lieve oom?
+'k Ben geheel niet zonder schroom.
+Zit de schuur van muizen vol,
+Huivrig kruip ik toch door 't hol.
+'t Is eens kosters grondgebied:
+Ik betrouw dat volkje niet.
+Waarlijk, ik besteel ze noô’.
+- ‘Lieve neef, wat zijt gij blo!
+'k Kende u stouter, schoon nog jong’.
+Tibert schaamde zich, en sprong
+Waar hij leed en onheil pachtte,
+En de strik, die hem verwachtte,
+Sloot zich om zijn halsje vast.
+Zo onthaalde Rein zijn gast.
+[…]
+Dat hem Rein, die buiten bleef,
+Horen kon en sprak: ‘Wel neef,
+Zijn de muizen goed en vet?
+Jammer is 't, dat Martinet,
+'s Kosters zoon, het niet mag weten,
+Dat gij hier zit wildbraad t'eten,
+'t Geen u smaakt ik weet nie hoe:
+Vast bracht hij de saus u toe;
+Want hij is beleefd, die jongen!
+Bravo, dat is fraai gezongen!
+Zingt m'aan 't hof, terwijl men eet?`,
+  navertelling:`Na Bruun stuurt de koning Tibeert de kater. Reynaert belooft hem een maaltje muizen in de schuur van de pastoor. Maar de vos weet dat Martinet, de zoon van de pastoor, een strik voor het gat heeft gezet om de kippendief te vangen: Reynaert zelf! Tibeert aarzelt, maar Reynaert noemt hem een bangerik. Beschaamd springt de kat erin. De strik trekt dicht rond zijn nek. Terwijl Tibeert jammert, staat Reynaert buiten te spotten: of de muizen lekker vet zijn, en of men aan het hof altijd zo zingt bij het eten…`,
+  opvallend:'In het Middelnederlands is Martinet de zoon van de pápe, de pastoor! Bij Willems (1834) wordt hij de zoon van de kóster. Waarom zou een 19de-eeuwse katholieke Vlaming dat veranderen? Wat zegt dat over het publiek van een versie?'
+ }
+];
+
+const VERSIES = [
+ {id:'mnl', naam:'Middelnederlands', jaar:'ca. 1260 · hs. 1380–1425'},
+ {id:'willems', naam:'J.F. Willems', jaar:'1834'},
+ {id:'verniers', naam:'Walter Verniers', jaar:'2012'},
+ {id:'nt2', naam:'Iedereen Reynaert', jaar:'2024'},
+ {id:'legendre', naam:'Legendre & Broens', jaar:'2010'},
+ {id:'sw', naam:'Suske en Wiske', jaar:'album 257'},
+ {id:'madoc', naam:'Theater Madoc', jaar:''}
+];
+
+/* =====================================================================
+   HULPFUNCTIES
+   ===================================================================== */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hash(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function shuffleSeed(arr,seed){const a=arr.slice();let s=hash(seed);for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function woorden(t){return (t||'').trim().split(/\s+/).filter(Boolean).length}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('toon');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('toon'),2200)}
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,'').trim()}
+
+/* =====================================================================
+   OPSLAG
+   ===================================================================== */
+const SLEUTEL='reynaert-devosleeft-v1';
+let S={f:{},scores:{},oef:{},beeld:null};
+function laad(){try{const r=localStorage.getItem(SLEUTEL);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}}
+function bewaar(){try{localStorage.setItem(SLEUTEL,JSON.stringify(S))}catch(e){
+  // beeld te groot? bewaar zonder beeld
+  try{const kopie=Object.assign({},S,{beeld:null});localStorage.setItem(SLEUTEL,JSON.stringify(kopie))}catch(e2){}
+}}
+
+/* =====================================================================
+   LINKS
+   ===================================================================== */
+function linkHTML(sleutel,tekst){
+  const url=CONFIG.links[sleutel];
+  if(url) return `<a class="knop" href="${esc(url)}" target="_blank" rel="noopener">🔗 ${esc(tekst||LINK_NAMEN[sleutel])}</a>`;
+  return `<span class="placeholder" title="De leerkracht vult deze link nog aan">🔗 ${esc(LINK_NAMEN[sleutel])}: link volgt (leerkracht)</span>`;
+}
+function vulLinks(root=document){$$('[data-link]',root).forEach(el=>{el.innerHTML=linkHTML(el.dataset.link,el.dataset.tekst)})}
+
+/* =====================================================================
+   GLOSSERING
+   ===================================================================== */
+function glosseer(regel){
+  return regel.split(/([A-Za-zÀ-ÿ]+)/).map(tok=>{
+    const k=tok.toLowerCase();
+    if(/^[A-Za-zÀ-ÿ]+$/.test(tok)&&GLOSS[k]) return `<span class="g" tabindex="0" data-g="${esc(GLOSS[k])}">${esc(tok)}</span>`;
+    return esc(tok);
+  }).join('');
+}
+function versHTML(frag,opts={}){
+  const regels=frag.tekst.split('\n');
+  return `<div class="vers ${opts.modern?'modern':''}">`+regels.map((r,i)=>{
+    const n=frag.start?frag.start+i:'';
+    const toon=frag.start&&(n%5===0||i===0)?n:'';
+    return `<div class="r"><span class="n">${toon}</span><span>${opts.modern?esc(r):glosseer(r)}</span></div>`;
+  }).join('')+`</div>`;
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('.g');
+  $$('.g.toon').forEach(x=>{if(x!==g)x.classList.remove('toon')});
+  if(g) g.classList.toggle('toon');
+});
+
+/* =====================================================================
+   NAVIGATIE & VOORTGANG
+   ===================================================================== */
+function bouwNav(){
+  $('#nav').innerHTML=PAGINAS.map((p,i)=>`<li><a href="#${p.id}" data-p="${p.id}"><span class="nr">${i+1}</span><span>${p.titel}</span><span class="stand" data-stand="${p.id}"></span></a></li>`).join('');
+  $('#routeLijst').innerHTML=PAGINAS.map((p,i)=>`<a href="#${p.id}" style="text-decoration:none;color:inherit" class="mini"><b>${i+1}. ${p.emo} ${p.titel}</b></a>`).join('');
+  $('#sporen').innerHTML=PAGINAS.map(()=>`<svg style="color:#f08a3c"><use href="#poot"/></svg>`).join('');
+  // vorige/volgende
+  PAGINAS.forEach((p,i)=>{
+    const sec=$('#p-'+p.id);
+    const v=PAGINAS[i-1],n=PAGINAS[i+1];
+    sec.insertAdjacentHTML('beforeend',`<div class="navknoppen">${v?`<a class="knop licht" href="#${v.id}">← ${v.titel}</a>`:'<span></span>'}${n?`<a class="knop" href="#${n.id}">${n.titel} →</a>`:''}</div>`);
+  });
+}
+function toonPagina(){
+  let id=(location.hash||'#start').slice(1);
+  if(!$('#p-'+id)) id='start';
+  $$('.page').forEach(s=>s.classList.toggle('actief',s.id==='p-'+id));
+  $$('#nav a').forEach(a=>a.classList.toggle('actief',a.dataset.p===id));
+  $('#side').classList.remove('open');
+  window.scrollTo({top:0});
+  if(id==='rapport') vulRapport();
+  if(id==='leraar') vulLeraar();
+}
+window.addEventListener('hashchange',toonPagina);
+
+function gevuld(id,min=1){const v=S.f[id];return typeof v==='string'?v.trim().length>=min:!!v}
+const TAKEN={
+  start:()=>[gevuld('naam'),gevuld('klas')],
+  vosleeft:()=>[gevuld('stelling'),gevuld('stellingWaarom',10)],
+  context:()=>[!!S.scores.context],
+  webquest:()=>{const n=WEBQUEST.filter((w,i)=>gevuld('wq'+i,5)).length;return [n>=2,n>=4,n>=6]},
+  bieb:()=>[gevuld('bib_v1'),gevuld('bib_v2'),gevuld('bib_v3'),gevuld('bib_v4'),gevuld('bib_v5'),woorden(S.f.vraag1)>=150],
+  scenes:()=>[gevuld('scene'),$$('#rasterBody textarea').filter(t=>gevuld(t.id,3)).length>=6,woorden(S.f.samenvatting)>=60,woorden(S.f.vraag2)>=120],
+  oefen:()=>OEFENINGEN.map(o=>!!S.scores[o.id]),
+  prompt:()=>[gevuld('pw_scene'),gevuld('pw_prompt1',30),gevuld('pw_prompt2',30),!!S.beeld||gevuld('pw_link',8),gevuld('fb1_top',5),gevuld('fb2_top',5)],
+  atelier:()=>[gevuld('optie'),gevuld('aida_a'),gevuld('aida_i'),gevuld('aida_d'),gevuld('aida_a2'),gevuld('at_link',8)||gevuld('at_ai',10),gevuld('pf_at1',5),gevuld('pf_at2',5)],
+  spiegel:()=>[REFLECTIE.filter((r,i)=>S.f['rv'+i]).length===2,woorden(S.f.vraag3)>=120,gevuld('leerproces',20)],
+  exit:()=>[!!S.scores.exit,gevuld('kern',15)],
+  rapport:()=>[]
+};
+function updateVoortgang(){
+  let tot=0,klaar=0;
+  PAGINAS.forEach((p,i)=>{
+    const t=TAKEN[p.id]();const k=t.filter(Boolean).length;tot+=t.length;klaar+=k;
+    const a=$(`#nav a[data-p="${p.id}"]`);
+    if(a){a.classList.toggle('klaar',t.length>0&&k===t.length);$(`[data-stand="${p.id}"]`).textContent=t.length?`${k}/${t.length}`:''}
+  });
+  const pct=tot?Math.round(klaar/tot*100):0;
+  $('#balk').style.width=pct+'%';$('#pct').textContent=pct+'%';
+  const n=Math.round(pct/100*PAGINAS.length);
+  $$('#sporen svg').forEach((s,i)=>s.classList.toggle('aan',i<n));
+  return pct;
+}
+
+/* =====================================================================
+   AUTOSAVE VAN VELDEN
+   ===================================================================== */
+function koppelVelden(root=document){
+  $$('[data-save]',root).forEach(el=>{
+    if(el.dataset.gekoppeld) return; el.dataset.gekoppeld=1;
+    const key=el.type==='radio'?el.name:el.id;
+    if(el.type==='radio'){ if(S.f[key]===el.value) el.checked=true; }
+    else if(el.type==='checkbox'){ el.checked=!!S.f[key]; }
+    else if(S.f[key]!==undefined && el.tagName!=='SELECT'){ el.value=S.f[key]; }
+    const ev=(el.tagName==='SELECT'||el.type==='radio'||el.type==='checkbox'||el.type==='range')?'change':'input';
+    el.addEventListener(ev,()=>{
+      S.f[key]=el.type==='checkbox'?el.checked:el.value;
+      bewaar();updateVoortgang();teller(el);
+      if(el.classList.contains('pw')) bouwPrompt();
+    });
+    if(el.dataset.min) {
+      el.insertAdjacentHTML('afterend',`<div class="teller" data-voor="${el.id}"></div>`);teller(el);
+    }
+  });
+}
+function zetSelects(){ $$('select[data-save]').forEach(el=>{ if(S.f[el.id]!==undefined) el.value=S.f[el.id]; }); }
+function teller(el){
+  if(!el.dataset||!el.dataset.min) return;
+  const t=$(`.teller[data-voor="${el.id}"]`);if(!t) return;
+  const n=woorden(el.value),mi=+el.dataset.min,ma=+el.dataset.max;
+  t.textContent=`Woorden: ${n} (doel ${mi}–${ma})`;
+  t.className='teller '+(n===0?'':(n>=mi&&n<=ma?'ok':(n>ma?'te':'')));
+}
+
+/* =====================================================================
+   CONTEXT: TIJDLIJN & PERSONAGES
+   ===================================================================== */
+const TIJDLIJN=[
+ ['ca. 1179','Le Plaid','Een Franse branche van de <i>Roman de Renart</i>: het voorbeeld dat Willem bewerkte.'],
+ ['ca. 1260','Willem schrijft','<i>Van den vos Reynaerde</i>, in het Dietsch, ruim 3400 verzen op rijm.'],
+ ['vóór 1279','In het Latijn','De <i>Reynardus vulpes</i>: een Latijnse vertaling van Willems tekst.'],
+ ['ca. 1340','Dyckse handschrift','Het oudste volledige handschrift, nu in Münster.'],
+ ['1380–1425','Comburgse handschrift','Wellicht gemaakt in Gent; nu bewaard in Stuttgart.'],
+ ['eind 14de eeuw','Reynaert II','<i>Reynaerts historie</i>: een langere bewerking met een vervolg.'],
+ ['1479','Gedrukt!','Gheraert Leeu drukt in Gouda een prozaversie: de vos gaat “viraal”.'],
+ ['1805','Herontdekt','Het Comburgse handschrift belandt in de bibliotheek van Stuttgart.'],
+ ['1834','Willems berijmt','Jan Frans Willems, vader van de Vlaamse Beweging, maakt een nieuwe berijming.','modern'],
+ ['2010','Graphic novel','Marc Legendre (beeld) en René Broens (tekst) maken een donkere, literaire strip.','modern'],
+ ['2012','Hertaling','Walter Verniers vertaalt het verhaal in vlot, modern rijm.','modern'],
+ ['2024','Iedereen Reynaert','Marianne Vonck herschrijft het verhaal voor anderstalige nieuwkomers (NT2).','modern']
+];
+const PERSONAGES=[
+ ['🦊','Reynaert','vos','De sluwe antiheld. Liegt, steelt en moordt, en praat zich overal uit.'],
+ ['🦁','Nobel','leeuw','De koning. Wil rechtvaardig lijken, maar is gevoelig voor macht en goud.'],
+ ['👑','Gente','leeuwin','De koningin. Overtuigt de koning om Reynaert te laten spreken.'],
+ ['🦡','Grimbeert','das','Reynaerts neef en verdediger. Haalt hem uiteindelijk naar het hof.'],
+ ['🐺','Isegrim','wolf','Eerste aanklager. Belandt samen met de beer in de boeien.'],
+ ['🐻','Bruun','beer','Eerste bode. Zijn gulzigheid brengt hem klem in de eik.'],
+ ['🐈','Tibeert','kater','Tweede bode. Loopt in de strik in de schuur van de pastoor.'],
+ ['🐓','Cantecleer','haan','Rouwende vader. Brengt het lijk van zijn dochter naar het hof.'],
+ ['🐔','Coppe','hen','Vermoord door Reynaert. Krijgt een plechtige begrafenis.'],
+ ['🐇','Cuwaert','haas','Slachtoffer. Zijn kop belandt in Reynaerts pelgrimstas.'],
+ ['🐏','Belijn','ram','Kapelaan van het hof. Brengt de tas met de kop naar de koning.'],
+ ['🐆','Firapeel','luipaard','Raadgever van de koning. Sluit op het einde vrede met wolf en beer.']
+];
+function bouwContext(){
+  $('#tijdlijn').innerHTML=TIJDLIJN.map(t=>`<div class="tijd ${t[3]||''}"><b>${t[0]}</b><h4>${t[1]}</h4><div class="klein">${t[2]}</div></div>`).join('');
+  $('#personages').innerHTML=PERSONAGES.map(p=>`<div class="flip" tabindex="0"><div class="binnen"><div class="voor"><div class="emo">${p[0]}</div><b>${p[1]}</b><span class="klein">de ${p[2]}</span></div><div class="achter"><b>${p[1]} · ${p[2]}</b><p>${p[3]}</p></div></div></div>`).join('');
+  $$('.flip').forEach(f=>{f.addEventListener('click',()=>f.classList.toggle('om'));f.addEventListener('keydown',e=>{if(e.key==='Enter')f.classList.toggle('om')})});
+}
+
+/* =====================================================================
+   WEBQUEST
+   ===================================================================== */
+const WEBQUEST=[
+ {bron:'Canon van Vlaanderen',titel:'Venster “Reynaert de vos”',url:'https://www.canonvanvlaanderen.be/events/reynaert-de-vos/',opdracht:'Waarom kreeg Reynaert een plaats in de Canon van Vlaanderen? Noem twee redenen.'},
+ {bron:'Literatuurgeschiedenis.org',titel:'Van den vos Reynaerde',url:'https://www.literatuurgeschiedenis.org/teksten/van-den-vos-reynaerde',opdracht:'Welke standen en welk literair genre neemt de auteur op de hak? Geef een voorbeeld.'},
+ {bron:'Literatuurgeschiedenis.org',titel:'Ridderliteratuur',url:'https://www.literatuurgeschiedenis.org/middeleeuwen/ridderliteratuur',opdracht:'Noem drie kenmerken van de ridderroman. Hoe parodieert de Reynaert die kenmerken?'},
+ {bron:'WLB Stuttgart',titel:'Het Comburgse handschrift (digitaal)',url:CONFIG.links.handschrift,opdracht:'Beschrijf de bladzijde: hoeveel kolommen, welke kleuren, hoe zien de beginletters eruit? Wat valt op aan het schrift?'},
+ {bron:'MOOC Middelnederlands (KANTL)',titel:'Van den vos Reynaerde',url:'https://moocmnl.kantl.be/van-den-vos-reynaerde/',opdracht:'Noteer één inzicht over de Middelnederlandse taal of over de tekst dat je nog niet wist.'},
+ {bron:'Klara · De Canon',titel:'Van den vos Reynaerde met Mike Kestemont',url:'https://klara.be/lees/de-canon-05-van-den-vos-reynaerde-met-mike-kestemont',opdracht:'Waarom is het verhaal volgens deze bron vandaag nog relevant?'},
+ {bron:'Literaire canon in de klas',titel:'Reynaert de vos',url:'https://literairecanonindeklas.be/werken/reynaert-de-vos',opdracht:'Welke opdracht of welk inzicht spreekt jou het meest aan? Waarom?'},
+ {bron:'Reynaertgenootschap',titel:'Reynaertteksten',url:'https://www.reynaertgenootschap.be/teksten/',opdracht:'Welke teksten en versies kan je hier raadplegen of downloaden?'},
+ {bron:'DBNL',titel:'Reynaert in tweevoud (Bouwman & Besamusca)',url:'https://www.dbnl.org/tekst/_vos001vosr25_01/',opdracht:'Zoek in de woordverklaring de betekenis van twee moeilijke woorden uit jouw scène.'}
+];
+const EXTRA=[
+ ['Reynaertgenootschap – Iedereen Reynaert','https://www.reynaertgenootschap.be/educatie/iedereen-reynaert/'],
+ ['Reynaertgenootschap – educatie','https://www.reynaertgenootschap.be/educatie-overzicht/'],
+ ['Literaire canon – videomateriaal','https://literairecanon.be/nl/werken/reynaert-media'],
+ ['DBNL – Middelnederlandse tekst (Comburgse handschrift)','https://www.dbnl.org/tekst/_vos001vosr01_01/'],
+ ['Project Gutenberg – editie Jonckbloet (1856)','https://www.gutenberg.org/ebooks/34261'],
+ ['The Phoebus Foundation – VOSSEN','https://phoebusfoundation.org/en/?p=1366'],
+ ['Springlezend – Reinaert de vos gerapt','https://springlezend.nl/tip/reinaert-de-vos-gerapt/'],
+ ['Neerlandistiek – Reynaert als pelgrim','https://neerlandistiek.nl/2023/05/reynaert-als-pelgrim/']
+];
+function bouwWebquest(){
+  $('#webquest').innerHTML=WEBQUEST.map((w,i)=>`<div class="kaart zacht linkkaart"><span class="bron">${esc(w.bron)}</span><h4>${esc(w.titel)}</h4>
+   ${w.url?`<a class="knop klein" href="${esc(w.url)}" target="_blank" rel="noopener">🔗 Open de website</a>`:linkHTML('handschrift')}
+   <label class="veld" for="wq${i}">🔎 ${esc(w.opdracht)}</label><textarea id="wq${i}" class="kort" data-save data-label="Vossenjacht – ${esc(w.titel)}: ${esc(w.opdracht)}"></textarea></div>`).join('');
+  $('#extraLinks').innerHTML=EXTRA.map(e=>`<li><a href="${e[1]}" target="_blank" rel="noopener">${esc(e[0])}</a></li>`).join('');
+}
+
+/* =====================================================================
+   BIBLIOTHEEK
+   ===================================================================== */
+function schuif(id,label){return `<div class="schuif" style="margin-top:12px"><span class="klein">Toegankelijk voor mij:</span><input type="range" min="1" max="5" step="1" id="${id}" data-save data-label="${esc(label)}"><span class="klein" id="${id}_w"></span></div>`}
+const BIEB=[
+ {id:'mnl',naam:'Middelnederlands',jaar:'ca. 1260',html:()=>`
+   <div class="kaart">
+     <div class="versie-kaart"><div class="cover" style="background:linear-gradient(160deg,#6b2a0f,#2b1d12)">Van den vos Reynaerde<br><small style="font-family:var(--sans);font-size:.7rem">Comburgse hs.</small></div>
+     <div><span class="label">Origineel</span><h3>De Middelnederlandse tekst</h3>
+     <p>Dit is de proloog (vv. 1–40) naar het Comburgse handschrift. Beluister eerst de voorgelezen versie en volg mee in de tekst. Beweeg over de onderlijnde woorden voor de betekenis.</p>
+     <div class="knoppen"><span data-link="luisterversie" data-tekst="Beluister de voorgelezen versie"></span><span data-link="video_vossen" data-tekst="Video: VOSSEN – introductie"></span></div>
+     ${schuif('t_mnl','Toegankelijkheid Middelnederlands (1–5)')}</div></div>
+     <hr class="lijn">${versHTML(PROLOOG)}
+     <div class="tip vos"><span>💡</span><div>Willem noemt zichzelf in vers 1 en vertelt dat hij het verhaal uit <b>Franse boeken</b> haalde. Daarna zegt hij dat <b>lomperiken en dwazen</b> beter niet luisteren: alleen wie <b>hoofs</b> leeft, mag zijn verhaal horen. Een slimme manier om je publiek te vleien… of pure ironie?</div></div>
+   </div>
+   <div class="raster r2">
+     <div class="kaart"><div class="vraag"><div class="vnr">Luistervraag 1</div><p>Hoeveel begreep je van de voorgelezen tekst zonder ondertiteling of vertaling? Wat hielp jou om toch iets te begrijpen?</p></div><textarea id="bib_v1" data-save data-label="Luistervraag 1 – Hoeveel begreep je en wat hielp?"></textarea></div>
+     <div class="kaart"><div class="vraag"><div class="vnr">Luistervraag 2</div><p>Kun je je voorstellen dat mensen in de middeleeuwen teksten zo lazen of beluisterden? Wat zou daar anders aan geweest zijn dan nu?</p></div><textarea id="bib_v2" data-save data-label="Luistervraag 2 – Luisteren in de middeleeuwen"></textarea></div>
+     <div class="kaart"><div class="vraag"><div class="vnr">Luistervraag 3</div><p>Waarom is het de moeite waard om zo’n oude tekst vandaag nog te bekijken of te beluisteren?</p></div><textarea id="bib_v3" data-save data-label="Luistervraag 3 – Waarom een oude tekst?"></textarea></div>
+     <div class="kaart"><div class="vraag"><div class="vnr">Handschrift</div><p>Bekijk het handschrift en probeer het te ontcijferen. Wat viel je op aan de vorm en structuur?</p></div>
+       <div data-link="handschrift" data-tekst="Blader door het handschrift"></div><textarea id="bib_v4" style="margin-top:10px" data-save data-label="Handschrift – vorm en structuur"></textarea>
+       <label class="veld" for="bib_v5">Welke sfeer riep het handschrift op? Kreeg je er een bepaald gevoel bij (mysterieus, plechtig…)?</label><textarea id="bib_v5" class="kort" data-save data-label="Handschrift – sfeer en gevoel"></textarea></div>
+   </div>`},
+ {id:'willems',naam:'J.F. Willems',jaar:'1834',html:()=>`
+   <div class="kaart"><div class="versie-kaart"><div class="cover" style="background:linear-gradient(160deg,#36506b,#16202b)">Reinaert de Vos<br><small style="font-family:var(--sans);font-size:.7rem">berijmd door J.F. Willems</small></div>
+   <div><span class="label">19de eeuw</span><h3>De berijming van Jan Frans Willems</h3>
+   <p>Willems, de “vader van de Vlaamse Beweging”, wilde de Vlamingen trots maken op hun oude literatuur. Hij maakte een nieuwe, vlotte berijming in het Nederlands van zijn tijd. Let op de korte, huppelende versregels en de uitroepen. Hieronder de opening van de hofdag.</p>
+   ${schuif('t_willems','Toegankelijkheid Willems (1–5)')}</div></div><hr class="lijn">
+   ${versHTML({tekst:SCENES[0].willems},{})}
+   <p class="klein">In de scènevergelijker vind je bij elke scène ook het fragment van Willems.</p></div>`},
+ {id:'verniers',naam:'Walter Verniers',jaar:'2012',html:()=>versieKaart({kleur:'linear-gradient(160deg,#c7541a,#6b2a0f)',coverTitel:'Van den vos Reynaerde',coverSub:'vertaald door Walter Verniers',label:'Hertaling',titel:'De hertaling van Walter Verniers (2012)',
+   tekst:'Een hertaling in hedendaags Nederlands die het rijm en het ritme van het origineel bewaart, vers per vers. Uitgegeven door het Reynaertgenootschap in Sint-Niklaas. Doel: leesplezier, zodat je het plezier van de middeleeuwse voordracht nog voelt.',
+   link:'verniers',linkTekst:'Open de hertaling (Reynaertgenootschap)',t:'t_verniers',
+   kijk:['Vergelijk een paar versregels met het Middelnederlands: hoe vrij of letterlijk is de vertaling?','Blijft het rijm overeind? Wat moest de vertaler daarvoor opofferen?','Hoe klinkt Reynaert in deze versie: sluw, grappig, gemeen?']})},
+ {id:'nt2',naam:'Iedereen Reynaert',jaar:'2024',html:()=>versieKaart({kleur:'linear-gradient(160deg,#3f7d4e,#1d3b25)',coverTitel:'Iedereen Reynaert',coverSub:'Marianne Vonck · ill. Kato Beirnaert',label:'Vereenvoudigde hertaling',titel:'Iedereen Reynaert (2024)',
+   tekst:'Een bewerking voor wie Nederlands leert (NT2). Het verhaal is verdeeld in 15 korte hoofdstukken met korte zinnen, herhalingen, een lijstje personages per hoofdstuk, woordverklaringen in voetnoten en illustraties. Er bestaat ook een luisterversie.',
+   link:'nt2',linkTekst:'Open Iedereen Reynaert',t:'t_nt2',
+   kijk:['Welke informatie is weggelaten of vereenvoudigd? Welke humor blijft over?','Hoe wordt geweld of seksueel grensoverschrijdend gedrag hier verteld?','Voor wie is deze versie ideaal? Is ze ook voor jou nuttig?']})},
+ {id:'legendre',naam:'Legendre & Broens',jaar:'2010',html:()=>versieKaart({kleur:'linear-gradient(160deg,#1a1109,#5a1a0a)',coverTitel:'Reynaert de vos',coverSub:'Marc Legendre & René Broens',label:'Literaire strip',titel:'De graphic novel van Marc Legendre & René Broens (2010)',
+   tekst:'Een literaire strip voor volwassen lezers: donkere, schilderachtige beelden met veel rood en zwart, en een tekst in rijm die dicht bij het origineel blijft. Het boek opent met een citaat over de schurk, de nar en de zot: figuren die het recht hebben om maskers af te rukken.',
+   link:'legendre',linkTekst:'Open de graphic novel',t:'t_legendre',
+   kijk:['Welke kleuren en welke sfeer domineren? Wat zegt dat over de interpretatie van het verhaal?','Hoe ziet Reynaert eruit: grappig, gevaarlijk, menselijk?','Wat vertellen de beelden dat de tekst niet zegt?']})},
+ {id:'sw',naam:'Suske en Wiske',jaar:'album 257',html:()=>versieKaart({kleur:'linear-gradient(160deg,#c4262e,#7a1218)',coverTitel:'De Rebelse Reinaert',coverSub:'Suske en Wiske 257',label:'Populaire strip',titel:'Suske en Wiske – De Rebelse Reinaert',
+   tekst:'Een avonturenstrip uit de bekende reeks (scenario Peter Van Gucht, tekeningen Luc Morjaeu). Suske, Wiske en hun vrienden komen terecht in de wereld van Reynaert. Het oude verhaal wordt een avontuur met humor en actie voor een breed, jong publiek.',
+   link:'suskewiske',linkTekst:'Open de strip',t:'t_sw',
+   kijk:['Wat blijft er over van de oorspronkelijke verhaallijn? Wat is nieuw?','Is Reynaert hier nog een antiheld, of eerder een held of rebel? Let op de titel!','Welke rol spelen Suske en Wiske in het verhaal?']})},
+ {id:'madoc',naam:'Theater Madoc',jaar:'',html:()=>versieKaart({kleur:'linear-gradient(160deg,#4b3a7a,#201838)',coverTitel:'Madoc',coverSub:'theatervoorstelling',label:'Theater',titel:'Theatervoorstelling Madoc',
+   tekst:'Deze voorstelling bekijken we samen in de klas. Let op hoe het verhaal op een podium tot leven komt: met stem, lichaam, muziek, licht en kostuums. Theater ligt eigenlijk dicht bij de middeleeuwse voordracht, waar een verteller zijn publiek rechtstreeks aansprak.',
+   link:'madoc',linkTekst:'Bekijk de voorstelling',t:'t_madoc',
+   kijk:['Hoe worden de dieren voorgesteld: kostuums, maskers, beweging?','Welke scènes werden gekozen of geschrapt?','Hoe betrekt de voorstelling het publiek, zoals de middeleeuwse verteller?']})}
+];
+function versieKaart(o){
+  return `<div class="kaart"><div class="versie-kaart"><div class="cover" style="background:${o.kleur}">${esc(o.coverTitel)}<br><small style="font-family:var(--sans);font-size:.7rem">${esc(o.coverSub)}</small></div>
+   <div><span class="label">${esc(o.label)}</span><h3>${esc(o.titel)}</h3><p>${esc(o.tekst)}</p>
+   <div data-link="${o.link}" data-tekst="${esc(o.linkTekst)}"></div>${schuif(o.t,'Toegankelijkheid '+o.titel+' (1–5)')}</div></div>
+   <hr class="lijn"><h4>👀 Kijkvragen</h4><ul>${o.kijk.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
+   <label class="veld" for="${o.t}_notitie">Jouw notities bij deze versie</label><textarea id="${o.t}_notitie" class="kort" data-save data-label="Notities – ${esc(o.titel)}"></textarea></div>`;
+}
+function bouwBieb(){
+  $('#biebTabs').innerHTML=BIEB.map((b,i)=>`<button data-b="${b.id}" class="${i===0?'actief':''}">${esc(b.naam)}<span class="jaar">${esc(b.jaar)}</span></button>`).join('');
+  $('#biebInhoud').innerHTML=BIEB.map((b,i)=>`<div class="biebpaneel" data-b="${b.id}" style="${i?'display:none':''}">${b.html()}</div>`).join('');
+  $$('#biebTabs button').forEach(btn=>btn.addEventListener('click',()=>{
+    $$('#biebTabs button').forEach(x=>x.classList.toggle('actief',x===btn));
+    $$('.biebpaneel').forEach(p=>p.style.display=p.dataset.b===btn.dataset.b?'':'none');
+  }));
+  $$('#biebInhoud input[type=range]').forEach(r=>{
+    const w=()=>{$('#'+r.id+'_w').textContent=['','😵 1','😕 2','😐 3','🙂 4','😎 5'][+r.value]};
+    if(S.f[r.id]) r.value=S.f[r.id]; else r.value=3;
+    r.addEventListener('input',w);w();
+  });
+}
+
+/* =====================================================================
+   SCÈNEVERGELIJKER
+   ===================================================================== */
+const RASTER_RIJEN=[['taal','Taal'],['stijl','Stijl en toon'],['inhoud','Inhoud: wat is anders of weggelaten?'],['beeld','Beeld van Reynaert'],['publiek','Publiek en tijd']];
+function bouwScenes(){
+  $('#sceneKeuze').innerHTML=SCENES.map(s=>`<button data-s="${s.id}"><span class="emo">${s.emo}</span><b>${esc(s.titel)}</b><span class="klein">${esc(s.kort)}</span></button>`).join('');
+  $$('#sceneKeuze button').forEach(b=>b.addEventListener('click',()=>{S.f.scene=b.dataset.s;bewaar();toonScene();updateVoortgang()}));
+  const opts='<option value="">– kies een versie –</option>'+VERSIES.map(v=>`<option value="${v.id}">${esc(v.naam)}${v.jaar?' ('+esc(v.jaar)+')':''}</option>`).join('');
+  ['v_versie1','v_versie2','v_versie3'].forEach(id=>$('#'+id).innerHTML=opts);
+  $('#rasterBody').innerHTML=RASTER_RIJEN.map(r=>`<tr><td>${r[1]}</td>${[1,2,3].map(k=>`<td><textarea id="r_${r[0]}_${k}" data-save data-label="Raster – ${esc(r[1])} – versie ${k}"></textarea></td>`).join('')}</tr>`).join('');
+  toonScene();
+}
+function toonScene(){
+  const s=SCENES.find(x=>x.id===S.f.scene);
+  $$('#sceneKeuze button').forEach(b=>b.classList.toggle('actief',b.dataset.s===S.f.scene));
+  if(!s){$('#sceneInhoud').innerHTML='<div class="tip vos"><span>👆</span><div>Kies hierboven een scène om te beginnen.</div></div>';return}
+  const v=s.vindplaats;
+  $('#sceneInhoud').innerHTML=`
+   <div class="kaart">
+    <span class="label">${s.emo} Gekozen scène</span><h3>${esc(s.titel)}</h3>
+    <div class="tabs" id="sceneTabs"><button class="actief" data-t="mnl">Middelnederlands</button><button data-t="willems">Willems 1834</button><button data-t="nav">Navertelling</button></div>
+    <div data-tp="mnl">${versHTML(s.mnl)}${s.mnl2?`<h4 style="margin-top:16px">${esc(s.mnl2.titel)}</h4>${versHTML(s.mnl2)}`:''}</div>
+    <div data-tp="willems" style="display:none">${versHTML({tekst:s.willems})}<p class="klein">Bron: J.F. Willems, <i>Reinaert de Vos</i> (berijming 1834).</p></div>
+    <div data-tp="nav" style="display:none"><div class="mini" style="font-size:1.05rem">${esc(s.navertelling)}</div><p class="klein">Navertelling geschreven voor deze app, als leeshulp. Het is geen versie om te vergelijken!</p></div>
+    <div class="tip vos"><span>🔍</span><div><b>Viel het je op?</b> ${esc(s.opvallend)}</div></div>
+   </div>
+   <div class="kaart zacht">
+    <span class="label">Vindplaatsen</span><h4>Waar vind je deze scène in de andere versies?</h4>
+    <div class="raster r3">
+      <div class="mini"><b>Middelnederlands / Verniers</b><br><span class="klein">${esc(v.comburg)} · Verniers: ${esc(v.verniers)}</span></div>
+      <div class="mini"><b>Iedereen Reynaert</b><br><span class="klein">${esc(v.nt2)}</span></div>
+      <div class="mini"><b>Legendre &amp; Broens</b><br><span class="klein">${esc(v.legendre)}</span></div>
+      <div class="mini"><b>Suske en Wiske</b><br><span class="klein">${esc(v.sw)}</span></div>
+    </div>
+    <div class="knoppen"><span data-link="verniers" data-tekst="Verniers"></span><span data-link="nt2"></span><span data-link="legendre"></span><span data-link="suskewiske"></span></div>
+   </div>`;
+  vulLinks($('#sceneInhoud'));
+  $$('#sceneTabs button').forEach(b=>b.addEventListener('click',()=>{
+    $$('#sceneTabs button').forEach(x=>x.classList.toggle('actief',x===b));
+    $$('#sceneInhoud [data-tp]').forEach(p=>p.style.display=p.dataset.tp===b.dataset.t?'':'none');
+  }));
+}
+
+/* =====================================================================
+   OEFENINGEN
+   ===================================================================== */
+const OEFENINGEN=[
+ {id:'e1',titel:'Woordenschat: Middelnederlands',emo:'🔤',type:'match',
+  intro:'Koppel elk Middelnederlands woord aan de juiste hedendaagse betekenis.',
+  items:[['coninc','koning'],['oem','oom'],['clusenare','kluizenaar'],['strec','strik'],['scuere','schuur'],['hovesch','hoffelijk, beschaafd'],['dorpren','lomperiken'],['Dietsch','de volkstaal'],['slavine','pelgrimsmantel'],['mesdaen','kwaad gedaan']]},
+ {id:'e2',titel:'Invuloefening: het verhaal',emo:'✍️',type:'gap',
+  intro:'Vul de samenvatting aan met woorden uit de woordbank. Hoofdletters maken niet uit.',
+  tekst:'Op een mooie {Pinksterdag} roept koning {Nobel} alle dieren samen voor een hofdag. Alleen {Reynaert} blijft weg, want hij heeft te veel misdaan. De wolf {Isegrim} klaagt als eerste. Enkel de {das} Grimbeert neemt het op voor zijn oom. Dan verschijnt de haan {Cantecleer} met het lijk van zijn dochter {Coppe} op een baar. De koning stuurt de beer {Bruun} als bode, maar die raakt met zijn kop klem in een gespleten {eik}. Ook de kater {Tibeert} trapt erin: hij belandt in een {strik} in de schuur van de pastoor. Onderweg naar het hof legt Reynaert een {biecht} af bij Grimbeert. Hij wordt ter dood veroordeeld, maar met een verzonnen verhaal over een verborgen {schat} redt hij zijn vel. Hij mag als {pelgrim} vertrekken. De ram {Belijn} brengt ten slotte de tas met de kop van de haas naar de koning.'},
+ {id:'e3',titel:'Personages: wie is welk dier?',emo:'🐾',type:'match',
+  intro:'Koppel elk personage aan het juiste dier.',
+  items:[['Nobel','leeuw'],['Isegrim','wolf'],['Bruun','beer'],['Tibeert','kater'],['Grimbeert','das'],['Cantecleer','haan'],['Cuwaert','haas'],['Belijn','ram'],['Firapeel','luipaard'],['Coppe','hen']]},
+ {id:'e4',titel:'Leestest: Bruun en de eik (vv. 647–697)',emo:'📖',type:'mc',fragment:3,
+  intro:'Lees het fragment (gebruik de woordverklaring) en beantwoord de vragen.',
+  vragen:[
+   {q:'Waarom staat de eik bij Lamfroyt wijd open?',o:['Hij werd door de bliksem getroffen.','De timmerman sloeg er twee wiggen in om hem te splijten.','Reynaert had hem de nacht voordien opengehakt.','Bijen hadden de boom uitgehold.'],a:1,u:'Vv. 651–655: Lamfroyt wilde de eik ontwee clieven (splijten) en sloeg er twee wegghen (wiggen) in.'},
+   {q:'Wat belooft Reynaert aan Bruun?',o:['Dat de koning hem zal belonen.','Dat er buitengewoon veel honing in de boom zit.','Dat er muizen in de boom zitten.','Dat hij hem veilig naar het hof zal brengen.'],a:1,u:'V. 661: “Es honichs utermaten vele” – er zit buitengewoon veel honing in.'},
+   {q:'Wat betekent Bruuns antwoord “Mate es tallen spele goet”?',o:['Spelen is altijd leuk.','Met een maat erbij gaat alles beter.','Matigheid is altijd goed.','Wie het eerst komt, het eerst maalt.'],a:2,u:'Een spreekwoord: matigheid is in elk spel (in alles) goed.'},
+   {q:'Waarom is dat antwoord ironisch?',o:['Omdat Bruun even later door zijn gulzigheid in de val loopt.','Omdat Bruun helemaal geen honing lust.','Omdat Reynaert eigenlijk zelf gulzig is.','Omdat het spreekwoord fout geciteerd wordt.'],a:0,u:'De beer predikt matigheid, maar zijn vraatzucht doet hem de kop in de eik steken.'},
+   {q:'Wat doet Reynaert zodra Bruun zijn kop en voorpoten in de spleet steekt?',o:['Hij roept de boeren.','Hij trekt de twee wiggen uit de eik.','Hij duwt Bruun dieper in de boom.','Hij gaat honing halen.'],a:1,u:'Vv. 680–681: Reynaert brac die wegghen beede huter eecken.'},
+   {q:'“Wat raeddi Brunen te doene?” (v. 689). Wat doet de verteller hier?',o:['Hij vraagt de koning om raad.','Hij spreekt het publiek rechtstreeks aan, typisch voor een voordracht.','Hij citeert een Franse bron.','Hij laat Reynaert een vraag stellen.'],a:1,u:'De verteller betrekt de luisteraars bij het verhaal: kenmerkend voor teksten die voorgedragen werden.'},
+   {q:'Welk rijmschema gebruikt Willem in dit fragment?',o:['Gekruist rijm (abab)','Omarmend rijm (abba)','Gepaard rijm (aabb)','Geen rijm'],a:2,u:'Telkens rijmen twee opeenvolgende verzen: Lamfreyde – seide, love – hove, woude – soude …'}
+  ]},
+ {id:'e5',titel:'Kenmerken sorteren',emo:'🗂️',type:'match',vasteOpties:['Dierenepos (Reynaert)','Ridderroman','Fabel'],
+  intro:'Bij welk genre past elk kenmerk het best?',
+  items:[
+   ['Dieren gedragen zich als mensen aan een koningshof, in een lang verhaal met opeenvolgende avonturen.','Dierenepos (Reynaert)'],
+   ['Een kort dierenverhaal dat eindigt met een duidelijke moraal.','Fabel'],
+   ['Een edele held trekt op avontuur om eer te verdienen en het kwaad te bestrijden.','Ridderroman'],
+   ['De hoofdfiguur is een antiheld die liegt en ermee wegkomt.','Dierenepos (Reynaert)'],
+   ['Hoofse waarden als trouw, eer en hoffelijkheid worden ernstig als ideaal voorgesteld.','Ridderroman'],
+   ['Typisch voor Aesopus: korte verhaaltjes zoals “De vos en de raaf”.','Fabel'],
+   ['De adel, de geestelijkheid en het gerecht worden op satirische wijze bespot.','Dierenepos (Reynaert)'],
+   ['Koning Arthur en de ridders van de Ronde Tafel spelen een rol.','Ridderroman']
+  ]},
+ {id:'e6',titel:'Zet het verhaal in de juiste volgorde',emo:'🔢',type:'order',
+  intro:'Gebruik de pijltjes om de gebeurtenissen in de juiste volgorde te zetten.',
+  items:['Hofdag: de dieren klagen over Reynaert','De begrafenis van Coppe','Bruun zit klem in de eik van Lamfroyt','Tibeert hangt in de strik van Martinet','Grimbeert haalt Reynaert, die onderweg biecht','Reynaert wordt veroordeeld en naar de galg gebracht','Het verhaal over de verborgen schat','Reynaert vertrekt als pelgrim; Belijn brengt de tas met de kop van Cuwaert naar de koning']},
+ {id:'e7',titel:'Vakbegrippen',emo:'🎓',type:'match',
+  intro:'Koppel elk literair begrip aan de juiste omschrijving.',
+  items:[
+   ['satire','tekst die maatschappelijke misstanden belachelijk maakt'],
+   ['parodie','spottende nabootsing van een bestaand genre of werk'],
+   ['antropomorfisme','dieren krijgen menselijke eigenschappen'],
+   ['ironie','iets zeggen en het tegendeel bedoelen'],
+   ['antiheld','hoofdfiguur zonder heldhaftige deugden'],
+   ['proloog','inleiding waarin de auteur zich en zijn verhaal voorstelt'],
+   ['gepaard rijm','rijmschema aa bb cc'],
+   ['epos','lang verhalend gedicht over (helden)daden'],
+   ['handschrift','met de hand gekopieerd boek']
+  ]}
+];
+const CONTEXTQUIZ={id:'context',titel:'Contextcheck',emo:'📜',type:'mc',intro:'Vier snelle vragen over de middeleeuwse context.',vragen:[
+ {q:'Hoe kwam het publiek in de 13de eeuw meestal in aanraking met een verhaal als de Reynaert?',o:['Door het stil te lezen in een gedrukt boek.','Door te luisteren naar een voordracht.','Door het op school te bestuderen.','Via toneelvoorstellingen in schouwburgen.'],a:1,u:'Weinig mensen konden lezen en boeken waren kostbare handschriften: verhalen werden voorgedragen.'},
+ {q:'Waarom staan middeleeuwse verhalen vaak op rijm?',o:['Omdat proza verboden was.','Rijm en ritme helpen om de tekst te onthouden en voor te dragen.','Omdat de Franse bron niet rijmde.','Om de tekst korter te maken.'],a:1,u:'Rijm is een geheugensteun en geeft vaart aan de voordracht.'},
+ {q:'Welke drie standen kende de middeleeuwse samenleving?',o:['Koningen, ridders en jonkvrouwen','Geestelijkheid, adel en werkende stand','Steden, dorpen en kloosters','Rijken, armen en vreemdelingen'],a:1,u:'Wie bidt (geestelijkheid), wie vecht (adel) en wie werkt (boeren en burgers).'},
+ {q:'Willem schreef zijn verhaal “in Dietsche”. Wat betekent dat?',o:['In het Duits','In het Latijn','In de volkstaal, het Middelnederlands','In geheimschrift'],a:2,u:'Dietsch is de volkstaal: niet het Latijn van de geleerden of het Frans van zijn voorbeeld.'}
+]};
+const EXIT={id:'exit',titel:'Exit ticket',emo:'🎟️',type:'mc',intro:'Kies telkens het beste antwoord.',vragen:[
+ {q:'Wie schreef Van den vos Reynaerde en wanneer?',o:['Jacob van Maerlant, rond 1300','Een zekere Willem, rond het midden van de 13de eeuw','Jan Frans Willems, in 1834','Een anonieme Franse monnik, rond 1100'],a:1,u:'Willem noemt zichzelf in vers 1. Het verhaal ontstond rond 1260.'},
+ {q:'Tot welk genre behoort het verhaal?',o:['Ridderroman','Fabel','Dierenepos','Heiligenleven'],a:2,u:'Een lang verhalend gedicht met dieren die zich als mensen gedragen: een dierenepos.'},
+ {q:'Waarom noemen we Reynaert een antiheld?',o:['Hij is een dier en geen mens.','Hij bereikt zijn doel met leugens en geweld en ontsnapt aan zijn straf.','Hij verliest op het einde alles.','Hij speelt maar een kleine rol.'],a:1,u:'Hij heeft geen heldhaftige deugden en wint toch.'},
+ {q:'Wat bekritiseert het verhaal vooral?',o:['De slechte landbouwopbrengsten','Hebzucht, schijnheiligheid en eigenbelang van wie macht heeft','Het geweld tussen dieren in de natuur','De invloed van de Franse taal'],a:1,u:'Satire op koning, adel en geestelijkheid: achter de hoofse façade schuilt eigenbelang.'},
+ {q:'Hoe ontsnapt Reynaert aan de galg?',o:['Grimbeert bevrijdt hem ’s nachts.','Hij vertelt een verzonnen verhaal over een verborgen schat en een samenzwering.','De koningin schenkt hem genade omdat hij onschuldig is.','Hij vlucht naar Frankrijk.'],a:1,u:'Hij speelt in op de hebzucht van de koning (en koningin) en beschuldigt zijn vijanden.'},
+ {q:'Hoe is het verhaal tot bij ons gekomen?',o:['Via Willems eigen originele manuscript','Via handschriften die door kopiisten werden overgeschreven','Via mondelinge overlevering tot in de 19de eeuw','Via een Latijnse vertaling uit de oudheid'],a:1,u:'De twee volledige handschriften (Dyck en Comburg) zijn kopieën.'},
+ {q:'Wat typeert de verteller in de Reynaert?',o:['Hij blijft volledig onzichtbaar.','Hij spreekt zijn publiek rechtstreeks aan en geeft commentaar.','Hij vertelt alles vanuit het perspectief van de koning.','Hij vertelt in de tegenwoordige tijd en in proza.'],a:1,u:'Bv. “Nu hoert hoe ic hier beghinne!” en “Wat raeddi Brunen te doene?”'},
+ {q:'Waarom bestaan er zoveel versies, van Willems tot Suske en Wiske en NT2?',o:['Omdat het origineel verloren ging.','Omdat elke tijd en elk publiek het verhaal aanpast in taal, stijl en medium, en de thema’s tijdloos zijn.','Omdat het verhaal verplicht is in elke school.','Omdat de tekst vrij kort is.'],a:1,u:'Macht, manipulatie en waarheid blijven actueel; elke bewerking spreekt een nieuw publiek aan.'}
+]};
+
+function oefHTML(o){
+  const sc=S.scores[o.id];
+  let body='';
+  if(o.type==='match'){
+    const opties=o.vasteOpties||shuffleSeed([...new Set(o.items.map(i=>i[1]))],o.id+'o');
+    const volg=shuffleSeed(o.items.map((_,i)=>i),o.id);
+    body=`<div class="items">${volg.map(i=>{const it=o.items[i];return `<div class="item" data-i="${i}"><div><b>${esc(it[0])}</b></div><select data-oef="${o.id}" data-i="${i}"><option value="">– kies –</option>${opties.map(x=>`<option>${esc(x)}</option>`).join('')}</select><div class="feedback"></div></div>`}).join('')}</div>`;
+  }else if(o.type==='gap'){
+    const antw=[];let n=0;
+    const html=esc(o.tekst).replace(/\{([^}]+)\}/g,(m,w)=>{antw.push(w);return `<input type="text" data-oef="${o.id}" data-i="${n++}" autocomplete="off" aria-label="invulwoord ${n}">`});
+    o._antw=antw;
+    body=`<div class="woordbank">${shuffleSeed(antw,o.id).map(w=>`<span>${esc(w)}</span>`).join('')}</div><div class="gaptekst">${html}</div>`;
+  }else if(o.type==='mc'){
+    const frag=o.fragment!==undefined?`<details open style="margin:10px 0"><summary class="klein" style="cursor:pointer">📜 Toon/verberg het fragment</summary>${versHTML(SCENES[o.fragment].mnl)}</details>`:'';
+    body=frag+o.vragen.map((v,i)=>`<div class="mcvraag" data-i="${i}"><p class="q">${i+1}. ${esc(v.q)}</p>${v.o.map((x,j)=>`<label><input type="radio" name="${o.id}_${i}" value="${j}" data-oef="${o.id}" data-i="${i}"> <span>${esc(x)}</span></label>`).join('')}<div class="uitleg">${esc(v.u)}</div></div>`).join('');
+  }else if(o.type==='order'){
+    const st=S.oef[o.id]&&S.oef[o.id].volgorde||shuffleSeed(o.items.map((_,i)=>i),o.id);
+    body=`<ol class="volgorde" data-oef="${o.id}">${st.map((i,p)=>`<li data-i="${i}"><span class="pos">${p+1}</span><span>${esc(o.items[i])}</span><span class="pijlen"><button data-dir="-1" aria-label="omhoog">▲</button><button data-dir="1" aria-label="omlaag">▼</button></span></li>`).join('')}</ol>`;
+  }
+  return `<div class="oefkop"><div><span class="label">${o.emo} ${o.type==='mc'?'Meerkeuze':o.type==='gap'?'Invuloefening':o.type==='order'?'Volgorde':'Koppelen'}</span><h3>${esc(o.titel)}</h3><p class="klein">${esc(o.intro)}</p></div>
+   <div class="score-zegel ${sc?'':'leeg'}" id="zegel-${o.id}">${sc?`${sc.s}/${sc.t}`:'nog<br>niet'}</div></div>${body}
+   <div class="knoppen"><button class="knop" data-check="${o.id}">✔ Nakijken</button><button class="knop licht" data-reset="${o.id}">↺ Opnieuw</button></div>`;
+}
+function alleOef(){return [...OEFENINGEN,CONTEXTQUIZ,EXIT]}
+function bouwOefeningen(){
+  $('#oefNav').innerHTML=OEFENINGEN.map(o=>`<a href="javascript:void(0)" data-naar="oef-${o.id}" id="nav-${o.id}">${o.emo} ${esc(o.titel.split(':')[0])}</a>`).join('');
+  $$('#oefNav a').forEach(a=>a.addEventListener('click',()=>document.getElementById(a.dataset.naar).scrollIntoView({behavior:'smooth',block:'start'})));
+  $('#oefeningen').innerHTML=OEFENINGEN.map(o=>`<div class="kaart oef" id="oef-${o.id}"></div>`).join('');
+  alleOef().forEach(renderOef);
+}
+function renderOef(o){
+  const el=$('#oef-'+o.id);el.innerHTML=oefHTML(o);
+  // herstel antwoorden
+  const st=(S.oef[o.id]||{}).antw||{};
+  $$('[data-oef]',el).forEach(inp=>{
+    const i=inp.dataset.i;
+    if(inp.type==='radio'){ if(st[i]!==undefined && String(st[i])===inp.value) inp.checked=true; }
+    else if(st[i]!==undefined) inp.value=st[i];
+    inp.addEventListener(inp.type==='text'?'input':'change',()=>{
+      S.oef[o.id]=S.oef[o.id]||{};S.oef[o.id].antw=S.oef[o.id].antw||{};
+      S.oef[o.id].antw[i]=inp.value;bewaar();
+    });
+  });
+  if(o.type==='order'){
+    $$('.pijlen button',el).forEach(b=>b.addEventListener('click',()=>{
+      const li=b.closest('li'),ol=li.parentNode,dir=+b.dataset.dir;
+      if(dir<0&&li.previousElementSibling) ol.insertBefore(li,li.previousElementSibling);
+      if(dir>0&&li.nextElementSibling) ol.insertBefore(li.nextElementSibling,li);
+      $$('li',ol).forEach((x,p)=>{x.querySelector('.pos').textContent=p+1;x.classList.remove('goed','fout')});
+      S.oef[o.id]={volgorde:$$('li',ol).map(x=>+x.dataset.i)};bewaar();
+    }));
+  }
+  $(`[data-check="${o.id}"]`,el).addEventListener('click',()=>kijkNa(o,el));
+  $(`[data-reset="${o.id}"]`,el).addEventListener('click',()=>{delete S.oef[o.id];bewaar();renderOef(o)});
+  if(S.scores[o.id]&&o.type!=='order') kijkNa(o,el,true);
+  if(S.scores[o.id]&&o.type==='order') kijkNa(o,el,true);
+  markeerOefNav();
+}
+function kijkNa(o,el,stil){
+  let s=0,t=0;
+  if(o.type==='match'){
+    $$('.item',el).forEach(it=>{const i=+it.dataset.i,sel=$('select',it),ok=sel.value===o.items[i][1];t++;if(ok)s++;
+      it.classList.toggle('goed',ok);it.classList.toggle('fout',!ok);
+      $('.feedback',it).textContent=ok?'✔ Juist':(sel.value?'✘ Juist is: '+o.items[i][1]:'✘ Niet ingevuld. Juist is: '+o.items[i][1]);});
+  }else if(o.type==='gap'){
+    $$('input[data-oef]',el).forEach(inp=>{const ok=norm(inp.value)===norm(o._antw[+inp.dataset.i]);t++;if(ok)s++;
+      inp.classList.toggle('goed',ok);inp.classList.toggle('fout',!ok);inp.title=ok?'':'Juist: '+o._antw[+inp.dataset.i]});
+  }else if(o.type==='mc'){
+    $$('.mcvraag',el).forEach(q=>{const i=+q.dataset.i,c=$('input:checked',q),ok=c&&+c.value===o.vragen[i].a;t++;if(ok)s++;
+      q.classList.toggle('goed',!!ok);q.classList.toggle('fout',!ok);});
+  }else if(o.type==='order'){
+    $$('li',el).forEach((li,p)=>{const ok=+li.dataset.i===p;t++;if(ok)s++;li.classList.toggle('goed',ok);li.classList.toggle('fout',!ok)});
+  }
+  if(stil){const b=S.scores[o.id];if(b){s=b.s;t=b.t}}
+  else{S.scores[o.id]={s,t,titel:o.titel};bewaar();}
+  const z=$('#zegel-'+o.id);z.classList.remove('leeg');z.innerHTML=`${s}/${t}`;
+  updateVoortgang();markeerOefNav();
+  if(!stil) toast(s===t?`🦊 Perfect! ${s}/${t}`:`Score: ${s}/${t}. Bekijk de feedback en probeer opnieuw.`);
+}
+function markeerOefNav(){OEFENINGEN.forEach(o=>{const a=$('#nav-'+o.id);if(a)a.classList.toggle('gedaan',!!S.scores[o.id])})}
+
+/* =====================================================================
+   PROMPTWEDSTRIJD
+   ===================================================================== */
+const PW_VELDEN=[['pw_stijl','Stijl'],['pw_wie','Wie'],['pw_wat','Wat'],['pw_waar','Waar en wanneer'],['pw_detail','Tekstdetail'],['pw_sfeer','Sfeer'],['pw_comp','Compositie'],['pw_licht','Licht en kleur'],['pw_niet','Wat niet']];
+function bouwPromptwedstrijd(){
+  $('#pw_scene').innerHTML='<option value="">– kies een scène –</option>'+SCENES.map(s=>`<option>${esc(s.titel)}</option>`).join('')+'<option>Het verhaal over de verborgen schat</option><option>Reynaert aan de galg</option><option>Reynaert vertrekt als pelgrim</option><option>Belijn brengt de tas naar de koning</option>';
+  const crit=['Tekstgetrouw','Details','Sfeer en stijl','Origineel'];
+  $('#fbForms').innerHTML=[1,2].map(k=>`<div class="mini"><h4>Feedback ${k}</h4>
+    <label class="veld" for="fb${k}_naam">Beeld van</label><input type="text" id="fb${k}_naam" data-save data-label="Feedback ${k} – beeld van">
+    <div class="fbraster" style="margin-top:10px">${crit.map((c,i)=>`<span>${c}</span><select id="fb${k}_c${i}" class="sterren" data-save data-label="Feedback ${k} – ${c} (1–4)"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select>`).join('')}</div>
+    <label class="veld" for="fb${k}_top">⭐ Top: wat werkt goed?</label><textarea id="fb${k}_top" class="kort" data-save data-label="Feedback ${k} – top"></textarea>
+    <label class="veld" for="fb${k}_tip">💡 Tip voor de prompt</label><textarea id="fb${k}_tip" class="kort" data-save data-label="Feedback ${k} – tip"></textarea></div>`).join('');
+  $('#naarVersie1').addEventListener('click',()=>{const t=$('#promptPreview').textContent;if(t.startsWith('Vul'))return toast('Vul eerst de velden in.');$('#pw_prompt1').value=t;S.f.pw_prompt1=t;bewaar();updateVoortgang();toast('Overgenomen als versie 1')});
+  $('#kopieerPrompt').addEventListener('click',()=>{const t=S.f.pw_prompt2||S.f.pw_prompt1||$('#promptPreview').textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('📋 Gekopieerd!')).catch(()=>toast('Kopiëren lukt niet: selecteer de tekst manueel.'))});
+  $('#beeldUpload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;verkleinBeeld(f)});
+  $('#beeldWis').addEventListener('click',()=>{S.beeld=null;bewaar();toonBeeld();updateVoortgang()});
+  bouwPrompt();toonBeeld();
+}
+function bouwPrompt(){
+  const v=id=>(S.f[id]||'').trim();
+  const delen=[];
+  if(v('pw_stijl')) delen.push(v('pw_stijl')+':');
+  const zin=[v('pw_wie'),v('pw_wat')].filter(Boolean).join(' ');
+  if(zin) delen.push(zin+'.');
+  if(v('pw_waar')) delen.push('Setting: '+v('pw_waar')+'.');
+  if(v('pw_detail')) delen.push('Detail: '+v('pw_detail')+'.');
+  if(v('pw_sfeer')) delen.push('Sfeer: '+v('pw_sfeer')+'.');
+  if(v('pw_comp')) delen.push('Compositie: '+v('pw_comp')+'.');
+  if(v('pw_licht')) delen.push('Licht en kleur: '+v('pw_licht')+'.');
+  if(v('pw_niet')) delen.push('Vermijd: '+v('pw_niet')+'.');
+  $('#promptPreview').textContent=delen.length?delen.join(' '):'Vul de velden in…';
+  $('#promptCheck').innerHTML=PW_VELDEN.map(([id,n])=>`<li class="${v(id)?'ok':''}">${n}</li>`).join('')+`<li class="${woorden(delen.join(' '))>=40?'ok':''}">Minstens 40 woorden (nu ${woorden(delen.join(' '))})</li>`;
+}
+function verkleinBeeld(file){
+  const r=new FileReader();
+  r.onload=()=>{const img=new Image();img.onload=()=>{
+    const max=900,sc=Math.min(1,max/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    S.beeld=c.toDataURL('image/jpeg',.78);bewaar();toonBeeld();updateVoortgang();toast('🖼️ Beeld toegevoegd');
+  };img.src=r.result};
+  r.readAsDataURL(file);
+}
+function toonBeeld(){$('#beeldvak').innerHTML=S.beeld?`<img src="${S.beeld}" alt="Mijn AI-beeld">`:'<span class="klein">Nog geen beeld. Upload je gegenereerde afbeelding (jpg/png).</span>'}
+
+/* =====================================================================
+   ATELIER
+   ===================================================================== */
+const OPTIES=[
+ ['📸','Booksnap','Neem een foto van een fragment uit een versie en voeg je persoonlijke commentaar toe: waarom dit fragment, wat betekent het voor jou, waar doet het je vandaag aan denken?','Tekstballonnen, emoji’s of AI-beeldbewerking'],
+ ['🪧','Poster “Reynaert toen en nu”','Maak een poster over een hedendaags maatschappelijk thema dat ook in Reynaert voorkomt (fake news, machtsmisbruik, manipulatie, seksueel grensoverschrijdend gedrag…). Toon toen en nu.','Canva, Miro, AI-beelden'],
+ ['💬','AI-strip of bewerkte scène','Herschrijf een scène in je eigen woorden of stijl en maak er een korte strip van. Je mag de setting veranderen of een alternatieve afloop bedenken.','Pixton, Canva, AI-beeld, handgetekend'],
+ ['🎙️','Podcast of interview','Neem een kort interview op met Reynaert of een ander personage. Laat het reageren op zijn gedrag, op de maatschappij of op kritiek.','Opname, script of live gespeeld'],
+ ['📺','Nieuwsitem of journaalclip','Maak een journaalfragment waarin Reynaert als actualiteitsfiguur verschijnt (fraude, leugens, grensoverschrijdend gedrag…).','Script, opname, AI als nieuwsanker'],
+ ['📱','Instagramprofiel van Reynaert','Ontwerp het profiel van Reynaert als influencer: bio, minstens drie posts met onderschrift, reacties van andere dieren en story-highlights.','Canva, Instagram-generator, tekenen'],
+ ['📔','Modern dagboekfragment','Schrijf een dagboekpagina van een personage dat terugblikt op een sleutelmoment. Hoe beleeft hij of zij de situatie?','Spreektaal of informele schrijftaal'],
+ ['😂','Meme of cartoon','Maak een grappige meme of cartoon over een scène of uitspraak: weinig woorden, veel beeld.','Canva, meme-generator, AI-beeld'],
+ ['🎤','Middeleeuwse talkshow','Schrijf een script waarin personages met elkaar in debat gaan, met een AI-presentator als gastheer.','Script, sketch of audio'],
+ ['🎵','Raptekst of poëtische bewerking','Herschrijf een scène met spanning of humor als rap, spoken word of modern rijmgedicht. Speel met ritme en klank.','AI voor rijmwoorden of ritme']
+];
+const RUBRIC=[
+ ['Begrip van het verhaal en de context','Begrip van inhoud, motieven en historische context is diepgaand, genuanceerd en correct.','Correct begrip van verhaal en context met enkele originele inzichten.','Basisbegrip aanwezig, enkele onduidelijkheden.','Inzicht in het verhaal en de context is onvoldoende of foutief.'],
+ ['Analyse van meerdere versies','Vergelijkt versies kritisch, met aandacht voor stijl, doelpubliek en culturele tijdskaders.','Vergelijkt versies duidelijk en juist, maar met beperkte diepgang.','Enkele oppervlakkige vergelijkingen, weinig onderbouwing.','Vergelijking ontbreekt of is verwarrend/onjuist.'],
+ ['Relevantie en reflectie','Maakt een sterke verbinding met hedendaagse thema’s; persoonlijke visie is helder en goed onderbouwd.','Verbindt het verhaal duidelijk met de actualiteit en de eigen leefwereld.','Poging tot verbinding met vandaag, maar zonder sterke argumentatie.','Relevantie blijft onbenoemd of onduidelijk.'],
+ ['Creatieve verwerking (inhoud)','Origineel, passend bij het thema en het medium; toont inzicht en betrokkenheid.','Verzorgd, goed doordacht en betekenisvol uitgewerkt.','Eenvoudig uitgewerkt, relevant maar weinig creatief.','Weinig samenhang of onbegrijpelijk.'],
+ ['Creatieve verwerking (vorm)','Visueel/verbaal sterk uitgewerkt en aantrekkelijk gepresenteerd.','Duidelijk en leesbaar gepresenteerd, technisch verzorgd.','Begrijpbaar, maar de vorm is soms storend.','De vorm belemmert het begrip of de presentatie is slordig.'],
+ ['Gebruik van AI','Doelgericht, kritisch gebruik voor analyse of verduidelijking; duidelijke meerwaarde.','AI wordt functioneel ingezet voor taalhulp of ondersteuning.','AI wordt beperkt gebruikt, niet altijd gepast of effectief.','AI wordt niet of foutief gebruikt.'],
+ ['Interactie en dialoog','Actief deelgenomen aan klasgesprekken, peerfeedback en online interactie, met respectvolle houding.','Neemt deel aan interactie, luistert en reageert.','Beperkte deelname of enkel reactief.','Geen interactie of storend gedrag.'],
+ ['Reflectie op het leerproces','Diepgaande zelfreflectie, met inzicht in eigen leerwinst, interesse en moeilijkheden.','Reflecteert duidelijk op het proces en de eigen leerervaring.','Korte of oppervlakkige reflectie.','Geen reflectie.']
+];
+function bouwAtelier(){
+  $('#opties').innerHTML=OPTIES.map((o,i)=>`<div class="kaart zacht optie" data-o="${esc(o[1])}" tabindex="0"><div class="emo">${o[0]}</div><h4>${esc(o[1])}</h4><p>${esc(o[2])}</p><p class="klein">🛠️ ${esc(o[3])}</p></div>`).join('');
+  const kies=()=>$$('.optie').forEach(x=>x.classList.toggle('gekozen',x.dataset.o===S.f.optie));
+  $$('.optie').forEach(o=>{const f=()=>{S.f.optie=o.dataset.o;bewaar();kies();updateVoortgang();toast('Gekozen: '+o.dataset.o)};o.addEventListener('click',f);o.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
+  kies();
+  $('#rubric').innerHTML=`<tr><th>Criterium</th><th>Uitstekend</th><th>Goed</th><th>Redelijk</th><th>Onvoldoende</th></tr>`+RUBRIC.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+
+/* =====================================================================
+   SPIEGEL
+   ===================================================================== */
+const REFLECTIE=['Wat heb je geleerd over mensen, macht of moraal?','Wat betekent “waarheid” volgens jou?','Denk je dat Reynaert vandaag nog relevant is?','Welke rol speelt macht in het verhaal? Zie je parallellen met hoe macht vandaag wordt gebruikt of misbruikt?','Wat zegt dit verhaal over wie je mag geloven? Hoe weet je of een verhaal (nu of toen) betrouwbaar is?','Als jij Reynaert was, zou je trots zijn op je acties? Of zou je sommige keuzes anders maken? Waarom?'];
+function bouwSpiegel(){
+  $('#reflectieVragen').innerHTML=REFLECTIE.map((r,i)=>`<label class="mini" style="display:flex;gap:10px;cursor:pointer"><input type="checkbox" id="rv${i}" data-save data-label="Gekozen reflectievraag: ${esc(r)}" style="accent-color:var(--vos)"> <span>${esc(r)}</span></label>`).join('');
+  $('#reflectieVragen').addEventListener('change',e=>{
+    const n=REFLECTIE.filter((r,i)=>$('#rv'+i).checked).length;
+    if(n>2){e.target.checked=false;S.f[e.target.id]=false;bewaar();toast('Kies precies twee vragen.')}
+  });
+}
+
+/* =====================================================================
+   RAPPORT, EXPORT & LERAAR
+   ===================================================================== */
+function scoreLijst(){
+  const lijst=[CONTEXTQUIZ,...OEFENINGEN,EXIT];
+  let ts=0,tt=0;
+  const rijen=lijst.map(o=>{const s=S.scores[o.id];if(s){ts+=s.s;tt+=s.t}return [o.emo+' '+o.titel,s?`${s.s}/${s.t}`:'–',s?Math.round(s.s/s.t*100)+'%':'']});
+  return {rijen,ts,tt};
+}
+function vulRapport(){
+  const {rijen,ts,tt}=scoreLijst();
+  $('#scoreTabel').innerHTML=`<tr><th>Oefening</th><th>Score</th><th>%</th></tr>`+rijen.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`<tr class="tot"><td>Totaal</td><td>${ts}/${tt||'–'}</td><td>${tt?Math.round(ts/tt*100)+'%':''}</td></tr>`;
+  $('#voortgangLijst').innerHTML=PAGINAS.filter(p=>p.id!=='rapport').map(p=>{const t=TAKEN[p.id]();const k=t.filter(Boolean).length;
+    return `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(120,80,40,.15)"><a href="#${p.id}">${p.emo} ${p.titel}</a><b style="color:${k===t.length?'var(--groen)':'var(--inkt-2)'}">${k===t.length?'✔':k+'/'+t.length}</b></div>`}).join('')+`<p style="margin-top:12px"><b>Totale voortgang: ${updateVoortgang()}%</b></p>`;
+}
+function bouwRapportHTML(){
+  const {rijen,ts,tt}=scoreLijst();
+  const datum=new Date().toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'});
+  let h=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid #e2601a;padding-bottom:8px">
+   <div><h1>De Vos Leeft!</h1><div>Van den vos Reynaerde · traject middeleeuwse literatuur</div></div>
+   <div style="text-align:right"><b>${esc(S.f.naam||'(naam)')}</b><br>${esc(S.f.klas||'(klas)')}<br>${datum}</div></div>`;
+  h+=`<h2>Scorelijst</h2><table><tr><th>Oefening</th><th>Score</th><th>%</th></tr>${rijen.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}<tr><td><b>Totaal</b></td><td><b>${ts}/${tt||'–'}</b></td><td><b>${tt?Math.round(ts/tt*100)+'%':''}</b></td></tr></table>
+   <p>Totale voortgang: <b>${updateVoortgang()}%</b>${S.f.optie?` · Gekozen creatieve opdracht: <b>${esc(S.f.optie)}</b>`:''}${S.f.scene?` · Gekozen scène: <b>${esc((SCENES.find(s=>s.id===S.f.scene)||{}).titel||'')}</b>`:''}</p>`;
+  PAGINAS.forEach(p=>{
+    if(['rapport','oefen'].includes(p.id)) return;
+    const sec=$('#p-'+p.id);const gezien=new Set();let blok='';
+    $$('[data-save]',sec).forEach(el=>{
+      const key=el.type==='radio'?el.name:el.id;if(gezien.has(key))return;gezien.add(key);
+      if(['naam','klas'].includes(key)) return;
+      let val=S.f[key];
+      if(el.type==='checkbox'){ if(!val) return; blok+=`<div class="qa"><div class="a">☑ ${esc(el.dataset.label.replace('Gekozen reflectievraag: ',''))}</div></div>`; return;}
+      if(el.type==='range'){ if(val===undefined) return; }
+      if(el.tagName==='SELECT'&&val){ const o=$$('option',el).find(x=>x.value===val); if(o) val=o.textContent; }
+      const leeg=!val||!String(val).trim();
+      blok+=`<div class="qa"><div class="q">${esc(el.dataset.label)}</div><div class="a ${leeg?'leeg':''}">${leeg?'(niet ingevuld)':esc(val)}</div></div>`;
+    });
+    if(p.id==='prompt'&&S.beeld) blok+=`<div class="qa"><div class="q">Mijn AI-beeld</div><img src="${S.beeld}" alt="AI-beeld"></div>`;
+    if(p.id==='atelier'&&S.f.optie) blok=`<div class="qa"><div class="q">Gekozen creatieve opdracht</div><div class="a">${esc(S.f.optie)}</div></div>`+blok;
+    if(p.id==='scenes'&&S.f.scene) blok=`<div class="qa"><div class="q">Gekozen scène</div><div class="a">${esc((SCENES.find(s=>s.id===S.f.scene)||{}).titel||'')}</div></div>`+blok;
+    if(blok) h+=`<h2>${p.emo} ${esc(p.titel)}</h2>`+blok;
+  });
+  return h;
+}
+function exporteer(){
+  if(!S.f.naam) { toast('Vul eerst je naam in op de startpagina.'); location.hash='#start'; return; }
+  $('#report').innerHTML=bouwRapportHTML();
+  const oud=document.title;document.title=`Reynaert – ${S.f.naam||''} ${S.f.klas||''}`.trim();
+  setTimeout(()=>{window.print();document.title=oud},150);
+}
+const LPD=[
+ ['De vos leeft! (stelling)','LPD 7+, 9','Een mening over macht en leugens verwoorden en verbinden met de samenleving.'],
+ ['Het hof in context + contextcheck','LPD 1, 2, 13','Hoofdpunten over context en genre halen uit informatieve teksten; vaktaal (dierenepos, satire, parodie).'],
+ ['Vossenjacht online','LPD 1, 2, 14','Doelgericht zoeken op websites, relevante informatie selecteren, bronnen kritisch beoordelen.'],
+ ['Bibliotheek + luistervragen + vraag 1','LPD 1, 4, 8, 10, 14','Beluisteren en lezen van verschillende versies; eigen beleving verwoorden; taalvariëteiten (Middelnederlands, 19de eeuw, NT2, striptaal).'],
+ ['Scènevergelijker + raster','LPD 1, 8, 11, 12','Vergelijken van taal, stijl, register, humor en tekststructuur; Middelnederlandse woordvormen en betekenis.'],
+ ['Samenvatting van de scène','LPD 3','Een literaire scène doelgericht schriftelijk samenvatten in eigen woorden.'],
+ ['Vraag 2 (vergelijking)','LPD 4, 8, 9','Een gestructureerde tekst schrijven over verschillen in publiek en tijd.'],
+ ['Oefenzaal (7 oefeningen)','LPD 1, 12, 13','Woordenschat (laagfrequent, vaktaal), leesbegrip van een Middelnederlands fragment, genrekenmerken.'],
+ ['Promptwedstrijd','LPD 4, 5, 6, 11, 13, 14','Precieze, beschrijvende taal gebruiken; creatief uitdrukken; feedback geven en ontvangen; strategisch itereren.'],
+ ['Atelier + AIDA + peerfeedback','LPD 4, 5, 6, 11, 7+','Creatieve verwerking, presenteren met vaste structuur, humor en register; argumenteren (talkshow, interview).'],
+ ['De middeleeuwse spiegel (vraag 3)','LPD 4, 8, 9, 7+','Reflecteren over relevantie voor leefwereld en samenleving; beargumenteerde mening.'],
+ ['Exit ticket','LPD 1, 9, 13','Kern van het verhaal en het genre benoemen; relevantie formuleren.']
+];
+function vulLeraar(){
+  $('#lpdTabel').innerHTML=`<tr><th>Onderdeel</th><th>LPD</th><th>Wat doet de leerling?</th></tr>`+LPD.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('');
+  $('#linkStatus').innerHTML=Object.keys(CONFIG.links).map(k=>`<li>${CONFIG.links[k]?'✅':'⚠️'} <b>${esc(LINK_NAMEN[k])}</b> <code>${k}</code>${CONFIG.links[k]?'':' · nog leeg'}</li>`).join('');
+}
+function openLeraar(){location.hash='#leraar'}
+
+/* =====================================================================
+   START
+   ===================================================================== */
+function init(){
+  laad();
+  bouwNav();bouwContext();bouwWebquest();bouwBieb();bouwScenes();bouwOefeningen();bouwPromptwedstrijd();bouwAtelier();bouwSpiegel();
+  vulLinks();
+  koppelVelden();zetSelects();
+  $$('textarea[data-min]').forEach(teller);
+  updateVoortgang();toonPagina();
+  $('#menuKnop').addEventListener('click',()=>$('#side').classList.toggle('open'));
+  $('#exportPdf').addEventListener('click',exporteer);
+  $('#resetAlles').addEventListener('click',()=>{if(confirm('Wil je echt al je antwoorden wissen? Dit kan je niet ongedaan maken.')){S={f:{},scores:{},oef:{},beeld:null};bewaar();location.hash='#start';location.reload()}});
+  let klik=0,kt;$('#brand').addEventListener('click',()=>{klik++;clearTimeout(kt);kt=setTimeout(()=>klik=0,1500);if(klik>=5){klik=0;openLeraar()}else location.hash='#start'});
+  document.addEventListener('keydown',e=>{if(e.shiftKey&&e.altKey&&(e.key==='L'||e.key==='l'||e.code==='KeyL'))openLeraar()});
+}
+init();
+</script>
+</body>
+</html>
